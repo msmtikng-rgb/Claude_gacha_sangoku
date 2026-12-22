@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>三国逸話ガチャ</title>
-<meta name="claude:search" content="三国志の人物128人を集めるガチャゲーム。青銅の鼎から札を引き、影絵の人物札を図鑑に収める。各札に生没年、没年齢、関連人物、史実の逸話、演義の逸話を分けて載せる。赤い空と黒い影絵の画面。Three Kingdoms gacha card collection game.">
+<meta name="claude:search" content="三国志の人物128人を集めるガチャゲーム。青銅の鼎から札を引き、影絵の人物札を図鑑に収める。各札に生没年、没年齢、関連人物、史実の逸話、演義の逸話を分けて載せる。引いた札にお気に入りの印を付け、続けて読み返せる。赤い空と黒い影絵の画面。Three Kingdoms gacha card collection game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
 <style>
@@ -70,12 +70,15 @@ button:disabled{opacity:.55;cursor:default}
 .cd .ct{position:absolute;right:9px;top:9px;background:var(--ink);color:#fff;font-size:13px;padding:0 6px;border-radius:9px}
 .cd.no{background:var(--deep);color:#f6cfc0;box-shadow:none}.cd.no .im{background:#5c0d0c}.cd.no .fig *{stroke:none!important}.cd.no .fig .l{stroke:#3c0807!important}.cd.no .fig .k,.cd.no .fig .p{fill:#3c0807}.cd.no .star{color:#f6cfc0}
 #none{padding:24px 0}
+.cd .im{position:relative}.hv{position:absolute;right:4px;bottom:4px;width:26px;height:26px;padding:4px;border-radius:50%;background:var(--bone)}.hv svg{display:block;fill:#d3123f}.hv[hidden]{display:none}
+.fb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.fb button{background:var(--deep);padding:0 16px;font-weight:700;display:inline-flex;align-items:center;gap:8px}.fb svg{width:20px;fill:#ff9db0}.fb [aria-pressed=true]{background:var(--bone);color:var(--ink)}.fb [aria-pressed=true] svg{fill:#d3123f}.fb [hidden]{display:none}
 footer{background:var(--ink);padding:26px max(5vw,16px) 36px;font-size:14px}footer>div{max-width:760px;margin:auto}footer p{margin:0 0 12px}footer button{background:#3b2622;padding:0 16px}
 </style>
 <main class="zu"><div class="hd"><h2>人物図鑑</h2><p>竹簡 <b id="sh1">0</b>枚。10枚で、未収集の札を選んで迎えられます。</p><button id="rs">収集をリセット</button></div>
 <div class="tabs" id="tabs"></div>
+<div class="fb"><button id="fo" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.2C2 5 4.4 3 7 3C9.2 3 11 4.2 12 6C13 4.2 14.8 3 17 3C19.6 3 22 5 22 8.2C22 12 19 15.5 12 21Z"/></svg><span>お気に入り <b id="fn">0</b></span></button><button id="fr" hidden>順に読む</button></div>
 <div class="flt"><input id="fq" type="search" placeholder="名前・よみで探す" aria-label="名前・よみで探す"><select id="fs" aria-label="表示する札"><option value="">すべて</option><option value="y">収集済み</option><option value="n">未収集</option><option value="5">★5</option><option value="4">★4</option><option value="3">★3</option></select></div>
-<div class="grid" id="grid"></div><p id="none" hidden>条件に合う人物がいません。</p></main>
+<div class="grid" id="grid"></div><p id="none" hidden></p></main>
 <footer><div>
 <p>没年齢は数え年。「頃」「？」は推定、「とも」は別の説です。旧暦の年末の出来事は、西暦で翌年になる場合があります。史実欄は『三国志』『後漢書』『晋書』と裴松之の注などに基づき、注や逸話集だけに見える話は出典に書名を示しました。演義欄の回数は毛宗崗本によります。</p>
 <p>重複した札は竹簡に変わります。★3は1枚、★4は2枚、★5は5枚。</p>
@@ -88,6 +91,7 @@ dialog[open]{animation:up .28s ease-out}@keyframes up{from{transform:translateY(
 .pt{position:relative;height:min(38svh,300px);overflow:hidden}.pt .fig{position:absolute;inset:0}
 .tag{position:absolute;left:12px;top:12px;background:var(--ink);color:#fff;padding:2px 10px;border-radius:4px;font-weight:700}
 .bd{padding:14px 18px 6px}.bd h2{font-size:36px}.yo{font-size:14px;margin-left:10px}
+.fv{float:right;display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--ink);padding:0 12px;font-weight:700;margin:0 0 6px 10px}.fv svg{width:22px;fill:none;stroke:#d3123f;stroke-width:2}.fv[aria-pressed=true]{background:#ffdbe2;border-color:#d3123f}.fv[aria-pressed=true] svg{fill:#d3123f}
 .life{font-size:17px;font-weight:700;margin:6px 0 10px}
 .rel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}.rel button,.rel span{border:1px solid #1a0f0d;background:none;border-radius:6px;padding:0 12px;min-height:44px;display:inline-flex;align-items:center;font-weight:700}.rel span{border-color:#c9b8a4;font-weight:400}
 .ep{margin:0 -18px;padding:14px 18px 16px}.ep h3{font-size:21px;margin-bottom:6px}.ep p{margin:0}.ep small{display:block;font-size:13px;margin-top:6px}
@@ -309,32 +313,39 @@ if(w=='bells')s+=[66,86,106,126].map(x=>`<circle cx="${x}" cy="216" r="7" fill="
 return`<svg class="fig" style="--c:var(${CV[d.f]})" viewBox="-6 -16 212 254" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="100" cy="92" r="82" fill="#fff" opacity=".28"/><g${has('flip')?' transform="translate(200 0) scale(-1 1)"':''}>${s}</g></svg>`};
 
 // 保存（重ね合わせは大きいほうを採る）
-let S={g:0,o:{},p:0,e:0,u:0},tab='',cloud=null;
+let S={g:0,o:{},p:0,e:0,u:0,f:{}},favOnly=false,tab='',cloud=null;
 const good=x=>x&&typeof x=='object'&&x.o&&typeof x.o=='object',num=x=>Math.max(0,Math.floor(+x)||0);
-const merge=(a,b)=>{if(!good(b))return a;if(num(b.g)<a.g)return a;const base=num(b.g)>a.g?{g:num(b.g),o:{},p:0,e:0,u:0}:a,o={};for(const d of D){const n=Math.max(num(base.o[d.n]),num(b.o[d.n]));if(n)o[d.n]=n}
-return{g:base.g,o,p:Math.max(base.p,num(b.p)),e:Math.max(base.e,num(b.e)),u:Math.max(base.u,num(b.u))}};
+const merge=(a,b)=>{if(!good(b))return a;if(num(b.g)<a.g)return a;const f={},base=num(b.g)>a.g?{g:num(b.g),o:{},p:0,e:0,u:0,f:{}}:a,o={};for(const d of D){const n=Math.max(num(base.o[d.n]),num(b.o[d.n]));if(n)o[d.n]=n;
+// f は印を付けた時刻。外した場合は負の値で、新しい操作を採る
+const x=+base.f?.[d.n]||0,y=+b.f?.[d.n]||0,z=Math.abs(y)>Math.abs(x)?y:x;if(z)f[d.n]=z}
+return{g:base.g,o,p:Math.max(base.p,num(b.p)),e:Math.max(base.e,num(b.e)),u:Math.max(base.u,num(b.u)),f}};
 const read=t=>{try{return JSON.parse(t)}catch{return null}};
 try{S=merge(S,read(localStorage.getItem('sangoku-itsuwa')))}catch{}
 const save=()=>{const t=JSON.stringify(S);try{localStorage.setItem('sangoku-itsuwa',t)}catch{}cloud&&cloud(t)};
-const shards=()=>Math.max(0,S.e-S.u),got=d=>S.o[d.n]||0;
+const shards=()=>Math.max(0,S.e-S.u),got=d=>S.o[d.n]||0,fav=d=>got(d)>0&&S.f[d.n]>0,favs=()=>D.filter(fav);
+const HEART=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.2C2 5 4.4 3 7 3C9.2 3 11 4.2 12 6C13 4.2 14.8 3 17 3C19.6 3 22 5 22 8.2C22 12 19 15.5 12 21Z"/></svg>`;
 
-const card=(d,x='',i=0,cls='')=>{const n=got(d);return`<button class="cd ${n||cls?'':'no'} ${cls}" data-n="${d.n}" style="animation-delay:${i*70}ms" aria-label="${d.n} ★${d.s}${n?'':' 未収集'}">${x}<span class="im ${n?d.f:''}">${fig(d)}</span><span class="nm">${d.n}</span><span class="star">${'★'.repeat(d.s)}</span></button>`};
+const card=(d,x='',i=0,cls='')=>{const n=got(d);return`<button class="cd ${n||cls?'':'no'} ${cls}" data-n="${d.n}" style="animation-delay:${i*70}ms" aria-label="${d.n} ★${d.s}${n?'':' 未収集'}${fav(d)?' お気に入り':''}">${x}<span class="im ${n?d.f:''}">${fig(d)}<span class="hv" ${fav(d)?'':'hidden'}>${HEART}</span></span><span class="nm">${d.n}</span><span class="star">${'★'.repeat(d.s)}</span></button>`};
 // 異体字でも探せるようにする
 const ALT={鐘:'鍾',蒋:'蔣',繍:'繡',麋:'糜',晧:'皓',脩:'修',淩:'凌',滿:'満',嚴:'厳',關:'関'};
-const list=()=>{const q=[...$('fq').value.trim()].map(c=>ALT[c]||c).join(''),f=$('fs').value;return D.filter(d=>(!tab||d.f==tab)&&(!q||d.n.includes(q)||d.y.includes(q))&&(!f||(f=='y'?got(d):f=='n'?!got(d):d.s==f)))};
+const list=()=>{const q=[...$('fq').value.trim()].map(c=>ALT[c]||c).join(''),f=$('fs').value;return D.filter(d=>(!tab||d.f==tab)&&(!favOnly||fav(d))&&(!q||d.n.includes(q)||d.y.includes(q))&&(!f||(f=='y'?got(d):f=='n'?!got(d):d.s==f)))};
 const draw=()=>{$('n').textContent=D.filter(got).length;$('sh1').textContent=shards();
 $('tabs').innerHTML=[['','全員'],...Object.entries(F)].map(([k,t])=>{const a=D.filter(d=>!k||d.f==k);return`<button data-t="${k}" aria-pressed="${tab==k}">${t}<small>${a.filter(got).length}/${a.length}</small></button>`}).join('');
-const L=list();$('grid').innerHTML=L.map(d=>card(d,got(d)>1?`<span class="ct">×${got(d)}</span>`:'')).join('');$('none').hidden=!!L.length};
+const L=list();$('grid').innerHTML=L.map(d=>card(d,got(d)>1?`<span class="ct">×${got(d)}</span>`:'')).join('');$('none').hidden=!!L.length;$('none').textContent=favOnly&&!favs().length?'お気に入りはまだありません。引いた札を開き、ハートのボタンを押すとここに並びます。':'条件に合う人物がいません。';
+$('fn').textContent=favs().length;$('fo').setAttribute('aria-pressed',favOnly);$('fr').hidden=!favOnly||!L.length};
 
 const open=x=>{if(!x.open)x.showModal();x.scrollTop=0};
 let seq=[];
 const show=(d,s)=>{if(s)seq=s;const i=seq.indexOf(d);
-$('dc').innerHTML=`<div class="pt ${d.f}">${fig(d).replace("xMidYMid slice","xMidYMax meet")}<span class="tag">${F[d.f]}</span></div><div class="bd"><h2>${d.n}<span class="yo">${d.y}</span></h2><div class="star">${'★'.repeat(d.s)}</div>
+$('dc').innerHTML=`<div class="pt ${d.f}">${fig(d).replace("xMidYMid slice","xMidYMax meet")}<span class="tag">${F[d.f]}</span></div><div class="bd"><button class="fv" data-f="${d.n}" aria-pressed="${fav(d)}">${HEART}お気に入り</button><h2>${d.n}<span class="yo">${d.y}</span></h2><div class="star">${'★'.repeat(d.s)}</div>
 <div class="life">${d.l=='不詳'?'生没年不詳':d.l}。没年齢 ${d.a}</div>
 <div class="rel">関連人物 ${d.r.map(r=>M.has(r)?`<button data-r="${r}">${r}</button>`:`<span>${r}</span>`).join('')}</div>
 <section class="ep shi"><h3>逸話（史実）</h3><p>${d.h}</p><small>出典：${d.hs}</small></section>
 <section class="ep eng"><h3>逸話（演義）</h3><p>${d.e}</p><small>出典：『三国志演義』${d.es}</small></section></div>
 <div class="ft">${seq.length>1&&i>=0?`<button data-go="${(i+seq.length-1)%seq.length}">前の札</button><button data-go="${(i+1)%seq.length}">次の札</button>`:''}<button class="m" data-x>閉じる</button></div>`;open($('dc'))};
+const mark=d=>{const t=Math.max(Date.now(),Math.abs(S.f[d.n]||0)+1);S.f[d.n]=fav(d)?-t:t;save();
+for(const h of document.querySelectorAll(`.cd[data-n="${d.n}"] .hv`))h.hidden=!fav(d);
+$('dc').querySelector('.fv').setAttribute('aria-pressed',fav(d));draw()};
 let yes=null;
 const ask=(h,t,b,fn)=>{yes=fn;$('dm').innerHTML=`<div class="rh"><h2>${h}</h2><p>${t}</p></div><p></p><div class="ft"><button data-x>${fn?'やめる':'閉じる'}</button>${fn?`<button class="m" data-y>${b}</button>`:''}</div>`;open($('dm'))};
 const locked=d=>shards()>=10?ask(`${d.n}を迎えますか`,`竹簡を10枚使います。手持ちは${shards()}枚です。`,'迎える',()=>{S.u+=10;S.o[d.n]=1;save();draw();show(d,[d])}):ask(`${d.n}は未収集です`,`ガチャで引くか、竹簡10枚で迎えられます。手持ちは${shards()}枚です。`);
@@ -351,14 +362,15 @@ $('dr').innerHTML=`<div class="rh"><h2>${nw?`新しい人物が${nw}人`:'すべ
 
 $('p1').onclick=$('ding').onclick=()=>pull(1);$('p10').onclick=()=>pull(10);
 $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;draw();$('tabs').querySelector(`[data-t="${tab}"]`).focus()}};
+$('fo').onclick=()=>{favOnly=!favOnly;draw()};$('fr').onclick=()=>{const L=list();if(L.length)show(L[0],L)};
 $('fq').oninput=$('fs').onchange=draw;
 $('grid').onclick=e=>{const b=e.target.closest('[data-n]');if(b)tap(b.dataset.n,list().filter(got))};
 $('dr').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('x'in b.dataset)$('dr').close();else if('a'in b.dataset){$('dr').close();$('hero').scrollIntoView();pull(last)}else show(M.get(b.dataset.n),seq.length?seq:[M.get(b.dataset.n)])};
-$('dc').onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target==$('dc'))$('dc').close();return}if('x'in b.dataset)$('dc').close();else if(b.dataset.go)show(seq[+b.dataset.go]);else if(b.dataset.r){const d=M.get(b.dataset.r);got(d)?show(d,D.filter(got)):locked(d)}};
+$('dc').onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target==$('dc'))$('dc').close();return}if('x'in b.dataset)$('dc').close();else if(b.dataset.f)mark(M.get(b.dataset.f));else if(b.dataset.go)show(seq[+b.dataset.go]);else if(b.dataset.r){const d=M.get(b.dataset.r);got(d)?show(d,D.filter(got)):locked(d)}};
 $('dc').onkeydown=e=>{const i=e.key=='ArrowLeft'?0:e.key=='ArrowRight'?1:-1,b=$('dc').querySelectorAll('[data-go]')[i];if(b)show(seq[+b.dataset.go])};
 $('dm').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f='y'in b.dataset?yes:null;$('dm').close();f&&f()};
-$('rs').onclick=()=>ask('収集をリセットしますか',`集めた${D.filter(got).length}人の札と竹簡${shards()}枚がすべて消えます。元には戻せません。`,'リセットする',()=>{S={g:S.g+1,o:{},p:0,e:0,u:0};save();draw()});
-addEventListener('claude:export',e=>e.detail.setRows('#grid',D.map(d=>got(d)?{名前:d.n,生没年:d.l,没年齢:d.a,関連人物:d.r.join('、'),'逸話（史実）':d.h,'逸話（演義）':d.e,枚数:String(got(d))}:{名前:d.n,枚数:'未収集'})));
+$('rs').onclick=()=>ask('収集をリセットしますか',`集めた${D.filter(got).length}人の札、竹簡${shards()}枚、お気に入り${favs().length}件がすべて消えます。元には戻せません。`,'リセットする',()=>{S={g:S.g+1,o:{},p:0,e:0,u:0,f:{}};favOnly=false;save();draw()});
+addEventListener('claude:export',e=>e.detail.setRows('#grid',D.map(d=>got(d)?{名前:d.n,生没年:d.l,没年齢:d.a,関連人物:d.r.join('、'),'逸話（史実）':d.h,'逸話（演義）':d.e,枚数:String(got(d)),お気に入り:fav(d)?'はい':''}:{名前:d.n,枚数:'未収集'})));
 draw();
 
 // アカウントへの保存（使えない環境では端末保存のまま）

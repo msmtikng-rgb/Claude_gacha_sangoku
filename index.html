@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>三国逸話ガチャ</title>
-<meta name="claude:search" content="三国志の人物128人を集めるガチャゲーム。青銅の鼎から札を引き、影絵の人物札を図鑑に収める。各札に生没年、没年齢、関連人物、史実の逸話、演義の逸話を分けて載せる。引いた札にお気に入りの印を付け、続けて読み返せる。赤い空と黒い影絵の画面。Three Kingdoms gacha card collection game.">
+<meta name="claude:search" content="三国志の人物128人を集めるガチャゲーム。青銅の鼎から札を引き、影絵の人物札を図鑑に収める。各札に生没年、没年齢、関連人物、史実の逸話、演義の逸話を分けて載せる。引いた札にお気に入りの印を付け、続けて読み返せる。別ページの逸話めぐりでは、史実、演義、両者の比較の小話を無作為に読める。赤い空と黒い影絵の画面。Three Kingdoms gacha card collection game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
 <style>
@@ -18,7 +18,7 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:6px;touch-action:ma
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-.hero{position:relative;height:clamp(560px,88svh,760px);overflow:hidden;background:#d8452a;isolation:isolate}
+.sc{scroll-margin-top:64px}.hero{position:relative;height:clamp(540px,calc(94svh - 48px),760px);overflow:hidden;background:#d8452a;isolation:isolate}
 .hero>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .top{padding:18px max(5vw,16px) 0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;color:var(--ink);max-width:1240px;margin:auto}
 h1{font-size:clamp(32px,8vw,52px)}
@@ -34,6 +34,13 @@ h1{font-size:clamp(32px,8vw,52px)}
 .b1{background:var(--bone);color:var(--ink);font-weight:700;min-height:54px}.b10{background:#ff5a36;color:#1a0f0d;font-weight:700;font-size:18px;min-height:54px}
 button:disabled{opacity:.55;cursor:default}
 </style>
+<style>
+.nav{background:var(--ink);position:sticky;top:0;z-index:5}.nav div{max-width:1240px;margin:auto;padding:0 max(5vw,16px);display:flex;gap:4px}
+.nav a{color:#f3d9cc;text-decoration:none;font-weight:700;min-height:48px;padding:0 16px;display:flex;align-items:center;border-bottom:4px solid transparent}.nav a[aria-current]{color:#fff;border-color:#ff5a36}
+[hidden]{display:none!important}
+</style>
+<nav class="nav" aria-label="ページ"><div><a href="#gacha" id="na" aria-current="page">人物ガチャ</a><a href="#itsuwa" id="nb">逸話めぐり</a></div></nav>
+<div id="vg">
 <section class="hero" id="hero">
 <svg viewBox="0 0 800 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a5a"/><stop offset="1" stop-color="#d23a22"/></linearGradient><linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5231a"/><stop offset="1" stop-color="#5c0d0c"/></linearGradient></defs>
@@ -74,7 +81,7 @@ button:disabled{opacity:.55;cursor:default}
 .fb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.fb button{background:var(--deep);padding:0 16px;font-weight:700;display:inline-flex;align-items:center;gap:8px}.fb svg{width:20px;fill:#ff9db0}.fb [aria-pressed=true]{background:var(--bone);color:var(--ink)}.fb [aria-pressed=true] svg{fill:#d3123f}.fb [hidden]{display:none}
 footer{background:var(--ink);padding:26px max(5vw,16px) 36px;font-size:14px}footer>div{max-width:760px;margin:auto}footer p{margin:0 0 12px}footer button{background:#3b2622;padding:0 16px}
 </style>
-<main class="zu"><div class="hd"><h2>人物図鑑</h2><p>竹簡 <b id="sh1">0</b>枚。10枚で、未収集の札を選んで迎えられます。</p><button id="rs">収集をリセット</button></div>
+<main class="zu" id="zu"><div class="hd"><h2>人物図鑑</h2><p>竹簡 <b id="sh1">0</b>枚。10枚で、未収集の札を選んで迎えられます。</p><button id="rs">収集をリセット</button></div>
 <div class="tabs" id="tabs"></div>
 <div class="fb"><button id="fo" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.2C2 5 4.4 3 7 3C9.2 3 11 4.2 12 6C13 4.2 14.8 3 17 3C19.6 3 22 5 22 8.2C22 12 19 15.5 12 21Z"/></svg><span>お気に入り <b id="fn">0</b></span></button><button id="fr" hidden>順に読む</button></div>
 <div class="flt"><input id="fq" type="search" placeholder="名前・よみで探す" aria-label="名前・よみで探す"><select id="fs" aria-label="表示する札"><option value="">すべて</option><option value="y">収集済み</option><option value="n">未収集</option><option value="5">★5</option><option value="4">★4</option><option value="3">★3</option></select></div>
@@ -84,6 +91,26 @@ footer{background:var(--ink);padding:26px max(5vw,16px) 36px;font-size:14px}foot
 <p>重複した札は竹簡に変わります。★3は1枚、★4は2枚、★5は5枚。</p>
 <p id="sv" role="status">収集状況はこの端末に保存されます。</p>
 </div></footer>
+</div>
+<style>
+.iw{max-width:760px;margin:auto;padding:26px max(5vw,16px) 34px;min-height:calc(100svh - 48px);display:flex;flex-direction:column}
+.iw>h1{color:var(--bone)}.iw>p{margin:6px 0 14px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:16px}.seg button{background:var(--deep);font-weight:700;padding:3px 2px;line-height:1.25}.seg small{display:block;font-weight:400;font-size:13px}.seg [aria-pressed=true]{background:var(--bone);color:var(--ink)}
+.sc{background:var(--bone);color:var(--ink);position:relative;margin:12px 0;box-shadow:0 6px 0 #5c0d0c}
+.sc::before,.sc::after{content:"";position:absolute;left:-8px;right:-8px;height:16px;border-radius:8px;background:linear-gradient(#5a3a30,#1a0f0d);z-index:1}.sc::before{top:-10px}.sc::after{bottom:-10px}
+.pic{aspect-ratio:3/1;overflow:hidden}.pic svg{display:block;width:100%;height:100%}
+.tx{padding:16px 18px 26px;font-size:17px}.tx h2{font-size:clamp(25px,6.4vw,34px);margin:2px 0 10px;text-wrap:balance}.tx .ki{font-weight:700;font-size:15px}
+.tx p{margin:0}.tx small{display:block;font-size:14px;margin-top:10px}.tx .rel{margin:16px 0 0}.tx .ep{margin-inline:-18px}.tx .ep+.rel{margin-top:16px}
+#st.in .tx,#st.in .pic{animation:ro .3s ease-out}@keyframes ro{from{opacity:0;transform:translateY(-10px)}}
+.bar{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:12px 0;background:var(--red);margin-top:10px;z-index:2}.bar button{min-height:52px;font-weight:700}
+.iw .nt{font-size:14px;margin:8px 0 0}
+</style>
+<main class="iw" id="vi" hidden><h1>逸話めぐり</h1><p>三国志の小話を無作為に一つずつ。人物ガチャに出ない人の話もあります。</p>
+<div class="seg" id="seg"></div>
+<article class="sc" id="st" aria-live="polite"></article>
+<div class="bar"><button class="b1" id="sp">前の話</button><button class="b10" id="sn">次の話を引く</button></div>
+<p class="nt" id="sc"></p>
+<p class="nt">史実の話には、『三国志』の注や『世説新語』だけに見えるものも含みます。どの書にある話かは出典をご覧ください。演義の回数は毛宗崗本によります。</p></main>
 <style>
 dialog{border:0;padding:0;margin:auto;width:min(100% - 20px,560px);max-height:calc(100% - 20px);background:var(--bone);color:var(--ink);border-radius:10px;overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:#1a0f0de0}
@@ -372,6 +399,85 @@ $('dm').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f='y'i
 $('rs').onclick=()=>ask('収集をリセットしますか',`集めた${D.filter(got).length}人の札、竹簡${shards()}枚、お気に入り${favs().length}件がすべて消えます。元には戻せません。`,'リセットする',()=>{S={g:S.g+1,o:{},p:0,e:0,u:0,f:{}};favOnly=false;save();draw()});
 addEventListener('claude:export',e=>e.detail.setRows('#grid',D.map(d=>got(d)?{名前:d.n,生没年:d.l,没年齢:d.a,関連人物:d.r.join('、'),'逸話（史実）':d.h,'逸話（演義）':d.e,枚数:String(got(d)),お気に入り:fav(d)?'はい':''}:{名前:d.n,枚数:'未収集'})));
 draw();
+
+// ---- 逸話めぐり ----
+// 種類(s史実 e演義 h比較)|題|登場人物|本文|出典  比較は 史実|出典|演義|出典
+const T=`s|碁盤を覚えていた詩人|王粲,曹操|囲碁を見ていると、盤が崩れてしまった。詩人の王粲は、石をもとどおりに並べ直してみせる。打っていた者は信じず、布をかぶせて別の盤にもう一度並べさせた。二つを比べると、一目も違っていなかった。|『三国志』王粲伝
+s|象の重さを量る子|曹沖,曹操,孫権|孫権から象が贈られ、曹操は重さを知りたがったが、誰も量れない。五、六歳の息子の曹沖が言った。象を船に乗せて水面の位置に印をつけ、同じ所まで沈むように物を積み、それを量ればよい。|『三国志』鄧哀王沖伝
+s|鼻に蝿がとまる夢|管輅,何晏,鄧颺|権力者の何晏が、青蝿が鼻に集まる夢の意味を占い師の管輅に尋ねた。鼻は高い山、蝿は汚いものに集まる、身を慎めという答えに、同席した鄧颺は「年寄りの決まり文句だ」と笑う。まもなく二人とも処刑された。|『三国志』管輅伝
+s|寿命八十の数え方|曹丕,朱建平|人相見の朱建平が曹丕に、寿命は八十だが、四十で小さな災難があると告げた。四十で重病になった曹丕は悟る。「八十とは、昼と夜を別々に数えたのだ。私はもう終わる」。ほどなく亡くなった。|『三国志』朱建平伝
+s|口論より作れば早い|馬鈞,高堂隆,秦朗|いつも南を指す車など昔からなかった、と高官二人が言い張る。技術者の馬鈞は「口で争うより、試せば分かる」と答えた。曹叡の命令で実際に組み立てると、本当に動いた。以後、世の人は彼の腕を認めた。|『三国志』杜夔伝の注（傅玄の序）
+s|読書に使える三つの余り|董遇|弟子入りを願う者に、董遇は「まず百回読め。意味は自然に分かる」と言って教えたがらない。読む暇がないと言われると、「三つの余りを使え」と答えた。一年の余りの冬、一日の余りの夜、時の余りの雨の日である。|『三国志』王粛伝の注『魏略』
+s|置いていかれた子牛|時苗,蔣済|県令の時苗は、自分の雌牛に車を引かせて赴任した。一年余りで子牛が生まれる。任期が終わると「来たときにはいなかった。この土地のものだ」と子牛を残して去った。家畜は母につくものだと役人が言っても、聞かなかった。|『三国志』常林伝の注『魏略』
+s|酔っぱらいの木像|時苗,蔣済|赴任した時苗が上役の蔣済に挨拶に行くと、酔いつぶれていて会えない。恨んだ時苗は木の人形を彫り、「酒徒蔣済」と書いて塀の下に立て、朝晩弓で射た。役所も困ったが、清廉さで知られた人なので止められなかった。|『三国志』常林伝の注『魏略』
+s|蝿に負けた長官|王思|短気で知られた王思が書き物をしていると、筆の先に蝿がとまる。追い払っても、また来る。怒って立ち上がり追い回したが捕まらず、戻ってくると筆を地面に投げつけ、踏み壊してしまった。|『三国志』梁習伝の注『魏略』
+s|天の姓は劉|秦宓,張温,諸葛亮|呉の使者の張温が、秦宓に問いを重ねた。天に頭はあるか。「西にある。詩に、西を顧みるとある」。耳は、足は、と続けても古典を引いて即答する。では姓は。「劉だ。天子が劉だから分かる」。張温は感服した。|『三国志』秦宓伝
+s|一度拝んで一度立つだけ|伊籍,孫権|蜀の伊籍が使者として呉へ来た。弁の立つ相手をへこませようと、孫権は挨拶が済むなり「無道の君に仕えるのは疲れるか」と聞く。伊籍は答えた。「いま一度拝んで、一度立っただけです。疲れるほどでは」。|『三国志』伊籍伝
+s|髭のない君主|劉備,張裕|劉備が、髭の濃い張裕を、土地の名に引っかけた冗談でからかった。張裕も同じ手で、髭のない劉備を「潞涿君」と呼び返す。口もとがむき出し、という音のしゃれだった。劉備は長く根に持ち、のちに別の罪で処刑した。|『三国志』周群伝
+s|虎狩り専用車|孫権,張昭|馬の鞍に虎が飛びついたので、張昭が狩りをやめるよう諫めた。孫権は謝り、かわりに車を造らせる。箱の穴から矢を射る虎狩り用の車だった。獣が車に襲いかかると、手で殴って楽しむ。張昭が何度諫めても、笑って答えなかった。|『三国志』張昭伝
+s|虎の髭をなでた将軍|朱桓,孫権|出陣する朱桓が、杯を手に願い出た。「陛下の髭を一度なでられれば、思い残すことはありません」。孫権が身を乗り出すと、朱桓は進み出てなで、「今日は本当に虎の髭をなでました」と言う。孫権は大笑いした。|『三国志』朱桓伝の注『呉録』
+s|来世は酒の壺|鄭泉,孫権|酒好きの鄭泉は、五百石の船を美酒で満たし、両側に肴を置いて飲み続けるのが夢だった。死ぬときには「陶器を焼く家のそばに埋めてくれ。百年たって土になり、酒壺に作ってもらえたら本望だ」と頼んだ。|『三国志』呉主伝の注『呉書』
+s|隠した酒を当てる算術|趙達|計算で何でも当てる趙達が友人宅で食事をした。友人が「急なことで酒も肴もない」とわびると、趙達は箸を並べて数え、「東の壁の下に酒が一斛、鹿の肉が三斤ある」と言う。友人は、試したのだと白状して酒を出した。|『三国志』趙達伝
+s|蜜に入った鼠の糞|孫亮|少年皇帝の孫亮が蜜を取り寄せると、鼠の糞が入っていた。蔵の役人も宦官も、自分ではないと言う。糞を割らせると、中は乾いている。「前から入っていたなら中まで湿るはずだ」。宦官の仕業だった。別の書では、見破り方が違う。|『三国志』孫亮伝の注『呉歴』
+s|誰にも読めない息子の名|孫休|呉の皇帝の孫休は、四人の息子の名に、ほとんど使われない珍しい字を当てた。人々が名を避けて困らないように、という配慮だったが、読み方まで一つずつ布告する羽目になる。注をつけた裴松之は、後世の笑いものだと手厳しい。|『三国志』孫休伝の注『呉録』と裴松之の評
+s|中くらいの耳飾り|卞皇后,曹操|曹操が耳飾りをいくつか手に入れ、妻の卞氏に好きなものを選ばせた。取ったのは中くらいの品である。わけを聞くと「上等なものを取れば欲張り、下等なものを取れば偽善になります。だから中を取りました」と答えた。|『三国志』武宣卞皇后伝の注『魏書』
+s|百の行いのうち幾つ|許允,阮氏|許允は婚礼の夜、妻の醜さに驚いて部屋を出た。戻ると「妻の四つの徳のうち、欠けるのは容姿だけです。あなたは士の百の行いのうち幾つお持ちで」と聞かれる。全部だと答えると「徳より色を好むのに」。許允は恥じ、妻を敬った。|『三国志』夏侯玄伝の注『魏氏春秋』
+s|さとうきびの剣術|曹丕,鄧展|酒の席で、剣に自信のある鄧展と曹丕が議論になった。ちょうど食べていたさとうきびを剣に見立てて立ち合い、曹丕が三度続けて腕に当てる。もう一度と言われると、今度は顔の真ん中を打った。曹丕本人が書き残した自慢話である。|『三国志』文帝紀の注『典論』
+s|矢を抜いた猿|鄧芝|遠征中の鄧芝が、山で黒い猿を見て射当てた。すると子猿が母猿の矢を抜き、木の葉を丸めて傷口をふさぐ。鄧芝は弩を水に投げ捨て、「私は生き物の心に背いた。もう長くない」と嘆いた。別の筋書きも伝わる。|『三国志』鄧芝伝の注『華陽国志』
+s|聖人にあたりまして|徐邈,曹操,曹丕|禁酒令の最中に、徐邈は酔いつぶれ、仕事を聞かれて「聖人にあたった」と答えた。酒飲みの隠語で、澄んだ酒は聖人、濁った酒は賢人である。曹操は怒ったが、許された。後年、曹丕に「まだ聖人にあたるか」と聞かれ、やめられませんと答えた。|『三国志』徐邈伝
+s|子牛をなめる老牛|楊彪,楊修,曹操|息子の楊修を曹操に殺された楊彪は、すっかりやせてしまった。なぜそんなにやせたのかと曹操が聞く。「先を見通せなかったことを恥じつつ、老いた牛が子牛をなめるような情が消えません」。曹操は顔色を改めた。|『後漢書』楊彪伝
+s|袖から落ちた橘|陸績,袁術|六歳の陸績が袁術を訪ね、出された橘を三つ、こっそり懐に入れた。別れの挨拶でおじぎをすると、床に転がり落ちる。「客が橘を盗むのか」と聞かれ、ひざまずいて「母に持ち帰りたかったのです」と答えた。|『三国志』陸績伝
+s|偽の王と、刀を持つ男|曹操,崔琰|匈奴の使者に会うとき、曹操は自分の見栄えに自信がなく、立派な容貌の崔琰を王の席に座らせ、自分は刀を持ってそばに立った。あとで感想を聞くと、使者は「王も立派ですが、横で刀を持っていた人こそ英雄です」と言った。|『世説新語』容止篇（史実かは疑わしい）
+s|何でも「よろしい」|司馬徽|司馬徽は人の評価を尋ねられると、危険を避けるため何でも「よろしい」と答えた。それでは相談した人が困ると妻がたしなめる。すると「あなたの言うことも、たいへんよろしい」。|『世説新語』言語篇の注『司馬徽別伝』
+e|子どもでも覚えている兵法書|張松,楊修,曹操|曹操の書いた兵法書を楊修に見せられた張松は、ざっと読んで笑う。「戦国時代の無名の人の作だ。蜀では子どもでもそらで言える」。そして一字も違えず暗誦した。昔の本と同じになったかと思った曹操は、書を焼かせてしまう。|『三国志演義』第60回
+e|私の首を返せ|関羽,普浄|死んだ関羽の霊が玉泉山の空に現れ、「私の首を返せ」と大声で叫ぶ。旧知の僧の普浄が問い返した。「では、あなたが斬った顔良や文醜、五つの関の将たちは、誰に首を返せと言えばよいのか」。関羽は悟り、頭を下げて去った。|『三国志演義』第77回
+e|血を噴く梨の木|曹操|新しい宮殿の梁にしようと、曹操は大きな梨の木を切らせる。斧も鋸も通らない。土地の老人が神木だと止めるのも聞かず、自ら剣で斬りつけると、血が飛び散った。その夜、木の神が夢に現れて斬りかかり、以後ひどい頭痛に苦しむ。|『三国志演義』第78回
+e|声を奪う泉|諸葛亮,孟獲,孟節|南方遠征の兵が泉の水を飲むと、声が出なくなった。山神の教えで訪ねた隠者が、毒を消す泉と、瘴気を防ぐ香草を分けてくれる。名を聞くと、敵の孟獲の実の兄だった。弟の反乱を恥じ、名を変えて隠れていたのである。|『三国志演義』第89回
+e|饅頭の始まり|諸葛亮|荒れる瀘水を渡るには、四十九人の首を捧げる習わしだという。もう人は殺せないと考えた諸葛亮は、小麦粉をこねて人の頭の形を作り、中に牛や羊の肉を詰めて供えた。川は静まる。この供え物が「饅頭」と呼ばれたとする。|『三国志演義』第91回
+e|舌をひねると動かない|諸葛亮,司馬懿,郭淮|兵糧を運ぶ仕掛けの「木牛流馬」を奪った司馬懿は、同じものを二千台ほど造らせた。諸葛亮の狙いどおりである。蜀軍は兵糧を積んだ列を襲い、舌をひねって捨てていく。魏の兵が取り戻しても、押しても引いても動かない。|『三国志演義』第102回
+e|酒を飲む藁人形|張飛,張郃,諸葛亮|山にこもる張郃の前で、張飛は毎日大酒を飲む。劉備は心配するが、諸葛亮は計略と見抜き、うまい酒を五十甕も送った。怒った張郃が夜襲をかけ、座っている張飛を突き刺す。それは藁人形で、本物は後ろから現れた。|『三国志演義』第70回
+e|寿命を書き足してもらう|管輅,趙顔|三日以内に死ぬと告げられた十九歳の趙顔。占い師の管輅に教わり、山で碁を打つ二人に黙って酒と干し肉を勧める。食べ終えてから気づいた二人は寿命を司る星の神で、断れず帳簿に「九」の字を足した。十九は、九十九になった。|『三国志演義』第69回
+e|絵で告げられた敗戦|劉備,李意|呉を攻める前、劉備は仙人と噂の李意に吉凶を尋ねた。李意は兵や馬の絵を四十枚余り描いては破り捨てる。最後の一枚は、あおむけに倒れた人を、別の人が埋める絵だった。劉備は狂った老人だと言い、絵を焼いて出陣した。|『三国志演義』第81回
+e|仇と同じ宿|関興,潘璋,関羽|父の関羽の仇、潘璋を追って道に迷った関興は、一軒の家に泊まる。そこには関羽の像が祀られていた。夜更けに戸をたたいたのは、同じく道に迷った潘璋である。逃げようとした前に関羽の姿が現れ、関興は父の青龍刀を取り戻した。|『三国志演義』第83回
+e|猛獣には張り子の怪獣|諸葛亮,木鹿大王,孟獲|虎や豹を操る木鹿大王に、蜀軍は彩色した木の巨獣で対抗する。中に十人ずつ兵が入り、口から火、鼻から煙を噴かせ、銅の鈴を鳴らして進んだ。本物の猛獣は驚いて逃げ出し、自分の軍を踏み荒らす。|『三国志演義』第90回
+e|花婿に持たせた三つの袋|劉備,諸葛亮,趙雲|罠と知りつつ呉へ婚礼に行く劉備のため、諸葛亮は供の趙雲に、策を入れた袋を三つ渡した。着いたら縁談を町じゅうに広める。居座りそうなら荊州の危機を告げる。追われたら夫人に泣きつく。順に開くと、すべて当たった。|『三国志演義』第54〜55回
+h|桃園の誓い|劉備,関羽,張飛|三人は同じ寝台で眠り、劉備は兄弟のように二人を愛した。関羽と張飛は、人前では一日中そばに立って劉備を守ったという。義兄弟の誓いを立てた記録はない。|『三国志』関羽伝|張飛の家の裏の桃園で、黒い牛と白い馬を供えて義兄弟になる。同じ日に生まれなかったのは仕方ないが、同じ日に死にたいと誓った。|『三国志演義』第1回
+h|曹操のもとを去る関羽|関羽,曹操,劉備|顔良を斬って恩を返すと、贈られた品にすべて封をし、手紙を残して劉備のもとへ去った。追おうとする部下に、曹操は「それぞれ主君のためだ。追うな」と言う。戦いながら関所を抜けた記録はない。|『三国志』関羽伝|通行証がないため行く先々で止められ、五つの関所を破って六人の将を斬る。曹操の許可を知らせる使者は、いつも少し遅れて追いつく。|『三国志演義』第27〜28回
+h|激流を飛び越えた馬|劉備,劉表,蔡瑁|宴の席で命を狙われ、逃げる途中で檀渓の流れにはまる。馬の的盧に「頑張れ」と叫ぶと、ひと跳びで三丈越えたという。ただし同じ注に、あとの主従の関係から見て作り話だという歴史家の反論も載る。|『三国志』先主伝の注『世語』と孫盛の評|的盧は、主人にたたる馬だと警告されていた。劉備は川の中で「的盧、今日は私にたたるのか」と叫ぶ。馬は水から躍り上がり、向こう岸へ飛ぶ。|『三国志演義』第34回
+h|不吉だと言って刺された男|曹操,劉馥|劉馥は荒れはてた合肥の町を立て直し、学校や水路を造った有能な長官だった。赤壁の戦いの年に亡くなったとあるだけで、曹操に殺されたとは書かれていない。|『三国志』劉馥伝|決戦前の宴で、矛を手に詩を詠んだ曹操に、不吉な句があると指摘する。酔った曹操は怒って劉馥を刺し殺し、翌日、酔いがさめて泣いて悔やんだ。|『三国志演義』第48回
+h|華容道の逃走|曹操,関羽,劉備|赤壁から逃げる道は、ぬかるんで馬が進めない。弱った兵に草を敷かせて渡り、踏まれて死ぬ者も多かった。逃げ切った曹操は「劉備は私と同じくらいの男だが、策が少し遅い」と笑う。火攻めは、そのあとに来た。|『三国志』武帝紀の注『山陽公載記』|曹操は三度笑い、そのたびに伏兵が現れる。最後に待っていた関羽は、昔の恩を思って道を開け、曹操を見逃した。|『三国志演義』第50回
+h|仕事をしない県令|龐統,張飛,魯粛|耒陽の県令になったが治められず、免職になった。魯粛が「小さな県を任せる器ではない」と手紙を書き、諸葛亮も口添えして、劉備は改めて会い、重く用いた。|『三国志』龐統伝|酒ばかり飲んで百日余り仕事をためる。怒った張飛が乗り込むと、書類を全部運ばせ、訴えを聞きながら半日もかからず片づけた。|『三国志演義』第57回
+h|死んだ諸葛亮が走らせる|司馬懿,諸葛亮,姜維|退く蜀軍を追うと、旗を返して攻める構えを見せたので、司馬懿は深追いをやめた。人々に笑われると「生きた相手なら読めるが、死んだ相手は読めない」と言った。木像は出てこない。|『三国志』諸葛亮伝の注『漢晋春秋』|車に乗った諸葛亮を見て、五十里余りも逃げる。「私に頭はついているか」と部下に聞くほどだった。車の上にいたのは木像だと、あとで知る。|『三国志演義』第104回
+h|門を開けた城|諸葛亮,司馬懿|城門を開き、道を掃いて、少ない兵で大軍を退かせた話は、注に引かれて伝わる。だが裴松之は、そのころ司馬懿は別の土地にいて、諸葛亮と戦ってもいないと否定した。|『三国志』諸葛亮伝の注（郭沖の話）|街亭で敗れたあと、城に残る兵はわずか。諸葛亮は門を開け放ち、楼の上で香をたいて琴を弾く。司馬懿は伏兵を疑い、息子が止めるのも聞かず軍を引いた。|『三国志演義』第95回
+h|赤壁の風|諸葛亮,周瑜,黄蓋|黄蓋が火船を出した日は、東南の風が強く吹いていた。祈って吹かせた人物はいない。火攻めを勧めたのは黄蓋、採用したのは周瑜である。|『三国志』周瑜伝と注の『江表伝』|冬に東南の風は吹かないと気づき、周瑜は血を吐いて倒れる。諸葛亮は祭壇で風を祈り、本当に吹くと、命を狙われる前に船で去っていた。|『三国志演義』第49回
+h|三顧の礼|劉備,諸葛亮,張飛|劉備は三度訪ねて、ようやく諸葛亮に会えた。本人も後年の「出師の表」に書いている。一方で、諸葛亮のほうから劉備を訪ねたと書く史書もあり、裴松之は本人の文章を根拠に退けた。|『三国志』諸葛亮伝と注の『魏略』|二度の空振りのあと、三度目は昼寝の最中だった。劉備は起きるまで立って待つ。怒った張飛は、裏から火をつければ起きるだろうと言いだす。|『三国志演義』第37〜38回
+h|旧友を説得に来た男|蔣幹,周瑜,曹操|弁舌で知られた蔣幹は、周瑜を引き抜くよう頼まれる。周瑜は先に「説得に来たのか」と言い、武器庫まで見せて歓待した。蔣幹は笑うだけで何も言えず、帰って周瑜の器の大きさを称えた。|『三国志』周瑜伝の注『江表伝』|酔ったふりの周瑜と同じ部屋で寝て、机の上の手紙を盗み出す。水軍の将の裏切りを示す偽物だった。信じた曹操は、頼りの将を二人とも斬ってしまう。|『三国志演義』第45回
+h|赤兎馬の持ち主|呂布,関羽,曹操|呂布の愛馬で、「人中に呂布あり、馬中に赤兎あり」と言われた。呂布が死んだあと、この馬がどうなったかは書かれていない。関羽が乗ったという記録もない。|『三国志』呂布伝と注の『曹瞞伝』|曹操が関羽に贈ると、関羽は初めて深く頭を下げ、これで兄の所へ一日で行けると喜ぶ。関羽の死後は草を食べず、あとを追うように死んだ。|『三国志演義』第25回、第77回
+h|雷に驚いた英雄|劉備,曹操|食事の席で曹操に「天下の英雄は君と私だけだ」と言われ、劉備は箸を落とした。ちょうど雷が鳴ったので、そのせいにしてごまかしたという話は、注に見える。|『三国志』先主伝と注の『華陽国志』|梅の実と温めた酒を前に、曹操が当代の英雄を一人ずつ論じては退ける。箸を落とした劉備は、雷が怖いふりをし、曹操はすっかり警戒を解いた。|『三国志演義』第21回
+h|首のかわりに髪を切る|曹操|麦を踏んだ者は死罪と命じた直後、自分の馬が麦畑に飛び込む。役人は、罰は上の者に及ばないと答えた。曹操は、法を作った本人が破るわけにはいかないと、剣で髪を切って地に置いた。|『三国志』武帝紀の注『曹瞞伝』|鳥に驚いた馬が麦畑を荒らす。曹操は剣を抜いて自害しかけ、止められて髪を切る。その髪を全軍に見せて回らせると、軍令を軽んじる者はいなくなった。|『三国志演義』第17回
+h|女物の衣を贈られる|諸葛亮,司馬懿,辛毗|出てこない司馬懿に、諸葛亮は女性の髪飾りと衣服を贈った。司馬懿は怒って決戦の許可を願い出るが、皇帝の使者の辛毗が軍門に立って止める。初めから戦う気はなかったと見る人もいる。|『三国志』明帝紀の注『魏氏春秋』、諸葛亮伝の注『漢晋春秋』|司馬懿は内心怒りながら笑って受け取り、使者をもてなす。そして諸葛亮の食事や仕事ぶりを聞き出し、「食べる量が少なく仕事が多い。長くはない」と言った。|『三国志演義』第103回`.split('\n').map(r=>{const a=r.split('|');return{k:a[0],t:a[1],p:a[2].split(','),b:a[3],bs:a[4],e:a[5],es:a[6]}});
+const KN={s:'史実',e:'演義',h:'史実と演義の比較'},KS={'':'すべて',s:'史実',e:'演義',h:'比較'};
+const hills='<path fill="#1a0f0d" opacity=".22" d="M0 150C60 90 110 80 170 120C230 60 300 50 360 110C430 70 500 80 560 120L600 100V200H0z"/><path fill="#1a0f0d" d="M0 184C120 168 220 176 320 182C420 172 520 176 600 184V200H0z"/>';
+// 史実=竹簡、演義=講釈師の扇と拍子木
+const slips=(x,c)=>`<g transform="translate(${x} 0)"><path fill="#1a0f0d" d="M-92 40H70V168H-92z"/><path fill="none" stroke="${c}" stroke-width="3" d="M-74 40V168M-56 40V168M-38 40V168M-20 40V168M-2 40V168M16 40V168M34 40V168M52 40V168M-92 66H70M-92 142H70"/><path fill="none" stroke="${c}" stroke-width="2.500" d="M-65 78v16m0 8v24M-47 78v30m0 7v10M-29 78v10m0 8v30M-11 78v22m0 8v14M7 78v34M25 78v12m0 8v20M43 78v26"/><circle cx="84" cy="104" r="1" fill="none"/><rect x="66" y="32" width="38" height="144" rx="19" fill="#1a0f0d"/><path fill="none" stroke="${c}" stroke-width="3" d="M85 40V168M75 46V162M95 46V162"/></g>`.replace('2.500','2.5');
+const fan=(x,c)=>`<g transform="translate(${x} 172)"><path fill="#1a0f0d" d="M0 0L-122-62A137 137 0 0 1 122-62z"/><path fill="none" stroke="${c}" stroke-width="3" d="M0 0L-94-100M0 0L-52-127M0 0V-137M0 0L52-127M0 0L94-100M-54-28A61 61 0 0 1 54-28"/><circle r="9" fill="#1a0f0d" stroke="${c}" stroke-width="3"/><path fill="#1a0f0d" stroke="${c}" stroke-width="2" d="M112-14L176-34L182-18L118 2zM116 2H186V18H116z"/></g>`;
+const PIC={s:['#4aa08c',c=>slips(300,c)],e:['#ec6a45',c=>fan(290,c)],h:['#e2ab3c',c=>slips(165,c)+fan(420,c)]};
+let kind='',deck=[],at=0;
+const pool=()=>T.filter(x=>!kind||x.k==kind);
+const deal=last=>{deck=pool();for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}if(deck[0]==last&&deck.length>1)deck.push(deck.shift());at=0};
+const tell=()=>{const x=deck[at],[bg,pic]=PIC[x.k];
+$('seg').innerHTML=Object.entries(KS).map(([k,t])=>`<button data-k="${k}" aria-pressed="${kind==k}">${t}<small>${T.filter(y=>!k||y.k==k).length}話</small></button>`).join('');
+const src=t=>`<small>出典：${t}</small>`;
+$('st').innerHTML=`<div class="pic" style="background:${bg}"><svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${hills}${pic(bg)}</svg></div><div class="tx"><div class="ki">${KN[x.k]}</div><h2>${x.t}</h2>${x.k=='h'?`<section class="ep shi"><h3>史実</h3><p>${x.b}</p>${src(x.bs)}</section><section class="ep eng"><h3>演義</h3><p>${x.e}</p>${src(x.es)}</section>`:`<p>${x.b}</p>${src(x.bs)}`}
+<div class="rel">登場人物 ${x.p.map(n=>M.has(n)&&got(M.get(n))?`<button data-r="${n}">${n}</button>`:`<span>${n}</span>`).join('')}</div></div>`;
+$('sp').disabled=at==0;$('sc').textContent=`${at+1}話目 / 全${deck.length}話。全部読み終えるまで同じ話は出ません。枠の濃い名前は収集済みで、押すと人物札が開きます。`};
+const turn=n=>{const o=deck[at];if(n>0&&at==deck.length-1)deal(o);else at=Math.max(0,at+n);tell();const c=$('st');c.classList.remove('in');void c.offsetWidth;c.classList.add('in');if(c.getBoundingClientRect().top<48)c.scrollIntoView()};
+$('sn').onclick=()=>turn(1);$('sp').onclick=()=>turn(-1);
+$('seg').onclick=e=>{const b=e.target.closest('[data-k]');if(b){kind=b.dataset.k;deal();tell();$('seg').querySelector(`[data-k="${kind}"]`).focus()}};
+$('st').onclick=e=>{const b=e.target.closest('[data-r]');if(b){const d=M.get(b.dataset.r);show(d,deck[at].p.map(n=>M.get(n)).filter(y=>y&&got(y)))}};
+addEventListener('keydown',e=>{if($('vi').hidden||document.querySelector('dialog[open]')||/INPUT|SELECT/.test(e.target.tagName))return;if(e.key=='ArrowRight')turn(1);if(e.key=='ArrowLeft'&&at)turn(-1)});
+const route=()=>{const i=location.hash=='#itsuwa';for(const d of document.querySelectorAll('dialog[open]'))d.close();$('vg').hidden=i;$('vi').hidden=!i;for(const[n,on]of[['na',!i],['nb',i]])on?$(n).setAttribute('aria-current','page'):$(n).removeAttribute('aria-current');if(i)tell();scrollTo(0,0)};
+deal();addEventListener('hashchange',route);if(location.hash=='#itsuwa')route();
 
 // アカウントへの保存（使えない環境では端末保存のまま）
 (async()=>{try{const[db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;

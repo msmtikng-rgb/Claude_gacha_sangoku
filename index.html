@@ -120,7 +120,7 @@ dialog[open]{animation:up .28s ease-out}@keyframes up{from{transform:translateY(
 .ask{position:absolute;inset:0;width:100%;height:100%;background:none;border-radius:0}.ask:focus-visible{outline-offset:-5px}.ask span{position:absolute;right:12px;bottom:12px;background:var(--ink);color:#fff;font-size:13px;padding:2px 10px;border-radius:4px}.pt:has(.bub:not([hidden])) .ask span{display:none}#dc:focus{outline:0}
 .bub{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(92%,440px);min-height:64px;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:16px;padding:9px 16px 7px;font-size:17px;line-height:1.5;font-weight:700;text-align:left;animation:pop .25s ease-out}
 .bub::before,.bub::after{content:"";position:absolute;left:50%;border:solid transparent;border-width:0 11px 17px;transform:translateX(-50%)}.bub::before{bottom:100%;border-bottom-color:var(--ink)}.bub::after{bottom:calc(100% - 4px);border-bottom-color:#fff}
-.bub small{display:block;font-weight:400;font-size:13px;text-align:right}.bub b{text-wrap:pretty}
+.bub small{display:block;font-weight:400;font-size:11px;line-height:1.3;text-align:right}.bub b{text-wrap:pretty}
 @keyframes pop{from{opacity:0;transform:translate(-50%,10px) scale(.94)}}
 .tag{position:absolute;left:12px;top:12px;background:var(--ink);color:#fff;padding:2px 10px;border-radius:4px;font-weight:700}
 .bd{padding:14px 18px 6px}.bd h2{font-size:36px}.yo{font-size:14px;margin-left:10px;display:inline-block;white-space:nowrap}
@@ -503,7 +503,7 @@ const talk=()=>{const b=$('dc').querySelector('.bub');b.hidden=false;b.querySele
 const hush=()=>{const b=$('dc').querySelector('.bub'),on=b&&!b.hidden;if(on)b.hidden=true;return on};
 let seq=[];
 const show=(d,s)=>{if(s)seq=s;const i=seq.indexOf(d);
-$('dc').innerHTML=`<div class="pt ${d.f}">${fig(d).replace("xMidYMid slice","xMidYMax meet")}<span class="tag">${F[d.f]}</span><button class="ask" data-t="${d.n}" aria-label="${d.n}に話しかける"><span>絵を押すと話します</span></button><button class="bub" data-s="${d.n}" hidden><b aria-live="polite"></b><small>創作の台詞。押すともう一言</small></button></div><div class="bd"><button class="fv" data-f="${d.n}" aria-pressed="${fav(d)}">${HEART}お気に入り</button><h2>${d.n}<span class="yo">${d.y}</span></h2><div class="star">${'★'.repeat(d.s)}</div>
+$('dc').innerHTML=`<div class="pt ${d.f}">${fig(d).replace("xMidYMid slice","xMidYMax meet")}<span class="tag">${F[d.f]}</span><button class="ask" data-t="${d.n}" aria-label="${d.n}に話しかける"><span>絵を押すと話します</span></button><button class="bub" data-s="${d.n}" hidden><b aria-live="polite"></b><small>もう一言</small></button></div><div class="bd"><button class="fv" data-f="${d.n}" aria-pressed="${fav(d)}">${HEART}お気に入り</button><h2>${d.n}<span class="yo">${d.y}</span></h2><div class="star">${'★'.repeat(d.s)}</div>
 <div class="life">${d.l=='不詳'?'生没年不詳':d.l}。没年齢 ${d.a}</div>
 <div class="rel">関連人物 ${d.r.map(r=>M.has(r)?`<button data-r="${r}">${r}</button>`:`<span>${r}</span>`).join('')}</div>
 <section class="ep shi"><h3>逸話（史実）</h3><p>${d.h}</p><small>出典：${d.hs}</small></section>

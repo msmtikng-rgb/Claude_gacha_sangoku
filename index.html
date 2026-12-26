@@ -89,6 +89,7 @@ footer{background:var(--ink);padding:26px max(5vw,16px) 36px;font-size:14px}foot
 <footer><div>
 <p>没年齢は数え年。「頃」「？」は推定、「とも」は別の説です。旧暦の年末の出来事は、西暦で翌年になる場合があります。史実欄は『三国志』『後漢書』『晋書』と裴松之の注などに基づき、注や逸話集だけに見える話は出典に書名を示しました。演義欄の回数は毛宗崗本によります。</p>
 <p>札の人物画を押すと出るふきだしの台詞は、人物像をもとにした創作です。史書や演義からの引用ではありません。</p>
+<p>★5が出ると演出が入ります。画面を押すと先へ進み、「飛ばす」で結果に移ります。</p>
 <p>重複した札は竹簡に変わります。★3は1枚、★4は2枚、★5は5枚。</p>
 <p id="sv" role="status">収集状況はこの端末に保存されます。</p>
 </div></footer>
@@ -135,6 +136,31 @@ dialog[open]{animation:up .28s ease-out}@keyframes up{from{transform:translateY(
 .new{position:absolute;left:0;top:14px;background:#ff5a36;color:#1a0f0d;font-weight:700;font-size:13px;padding:0 8px;z-index:1}
 .cd.r5{background:#ffd76a}.cd.r4{background:#ffe9c9}
 </style>
+<style>
+/* ★5の演出。素の状態が完成形で、動きを減らす設定では静止画になる */
+.gold #fire path:first-child{fill:#ffc21a}.gold #fire path:last-child{fill:#fff6cf}.gold #fire{transform:scale(1.55);opacity:1;transition:1.3s ease-in}
+#hi{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:#2a0b08;color:var(--bone);overflow:hidden}#hi[open]{animation:none}
+#hi>div{position:absolute;inset:0;overflow:hidden}
+.ray{position:absolute;left:50%;top:40%;width:230vmax;height:230vmax;margin:-115vmax;background:repeating-conic-gradient(#ffcf4a 0 7.5deg,#e8931f 7.5deg 15deg);border-radius:50%;animation:spin 60s linear infinite}
+.sun{position:absolute;left:50%;top:40%;width:92vmin;height:92vmin;margin:-46vmin;border-radius:50%;background:#fff3c4;animation:sun .7s 1s cubic-bezier(.2,1.5,.4,1) backwards}
+#hi .fig{position:absolute;left:50%;bottom:clamp(96px,21.5%,185px);width:min(112vw,78dvh);height:min(70dvh,130vw);transform:translateX(-50%);animation:rise .75s 1.05s cubic-bezier(.15,.8,.3,1) backwards}#hi .fig>circle{display:none}
+.bnd{position:absolute;left:0;right:0;bottom:0;height:clamp(150px,30%,250px);background:var(--ink);clip-path:polygon(0 22%,100% 0,100% 100%,0 100%);animation:bnd .4s 1.35s ease-out backwards}
+.cap{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));text-align:center;line-height:1.2}
+.cap h2{font-size:clamp(46px,min(16vw,11dvh),92px);animation:slam .35s 1.55s cubic-bezier(.2,.9,.3,1.2) backwards}
+.cap .ss{color:#ffcf4a;font-size:clamp(24px,7vw,34px);letter-spacing:4px}.cap .ss i{display:inline-block;font-style:normal;animation:slam .25s calc(1.95s + var(--i)*.12s) backwards}
+.cap p{margin:4px 0 0;font-size:15px;animation:fade .4s 2.7s backwards}
+.big{position:absolute;inset:0;display:grid;place-items:center;font:800 62vmin/1 "Kaisei Tokumin","Hiragino Mincho ProN","Noto Serif JP",serif;color:#ffcf4a;opacity:0;animation:big 1s ease-out}
+.dr{position:absolute;top:0;bottom:0;width:51%;background:var(--ink)}.dr.a{left:0;transform:translateX(-101%);animation:da .45s .85s ease-in backwards}.dr.b{right:0;transform:translateX(101%);animation:db .45s .85s ease-in backwards}
+.spk{position:absolute;left:50%;top:40%;width:12px;height:12px;margin:-6px;background:#c8201a;transform:rotate(45deg);opacity:0;animation:spk 1.1s calc(1.15s + var(--d)) ease-out}
+#hi .go1{position:absolute;inset:0;width:100%;height:100%;background:none;border-radius:0}#hi .go1:focus-visible{outline-offset:-6px}
+#hi .go2{position:absolute;right:12px;top:max(12px,env(safe-area-inset-top));background:var(--ink);color:#fff;padding:0 18px;font-weight:700}
+#hi .end *{animation-duration:.01s!important;animation-delay:0s!important}#hi .end .ray{animation:spin 60s linear infinite!important}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes sun{from{transform:scale(0)}}@keyframes rise{from{transform:translate(-50%,60%)}}@keyframes bnd{from{transform:translateX(-101%)}}@keyframes slam{from{transform:scale(2.6);opacity:0}}@keyframes fade{from{opacity:0}}
+@keyframes big{0%{opacity:0;transform:scale(.6)}35%,75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.15)}}
+@keyframes da{from{transform:none}}@keyframes db{from{transform:none}}
+@keyframes spk{0%{opacity:1;transform:rotate(45deg) scale(1.4)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(220deg) scale(.3)}}
+</style>
+<dialog id="hi" aria-label="★5の人物"></dialog>
 <dialog id="dr" aria-label="ガチャの結果"></dialog><dialog id="dc" tabindex="-1" aria-label="人物札"></dialog><dialog id="dm" aria-label="確認"></dialog>
 <script>
 {
@@ -354,7 +380,9 @@ const x=+base.f?.[d.n]||0,y=+b.f?.[d.n]||0,z=Math.abs(y)>Math.abs(x)?y:x;if(z)f[
 return{g:base.g,o,p:Math.max(base.p,num(b.p)),e:Math.max(base.e,num(b.e)),u:Math.max(base.u,num(b.u)),f}};
 const read=t=>{try{return JSON.parse(t)}catch{return null}};
 try{S=merge(S,read(localStorage.getItem('sangoku-itsuwa')))}catch{}
-const save=()=>{const t=JSON.stringify(S);try{localStorage.setItem('sangoku-itsuwa',t)}catch{}cloud&&cloud(t)};
+// 別のタブで進んだ分を取り込む。保存の前にも必ず通す
+const sync=()=>{let x=null;try{x=read(localStorage.getItem('sangoku-itsuwa'))}catch{}S=merge(S,good(x)?x:S)};
+const save=()=>{sync();const t=JSON.stringify(S);try{localStorage.setItem('sangoku-itsuwa',t)}catch{}cloud&&cloud(t)};
 const shards=()=>Math.max(0,S.e-S.u),got=d=>S.o[d.n]||0,fav=d=>got(d)>0&&S.f[d.n]>0,favs=()=>D.filter(fav);
 const HEART=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.2C2 5 4.4 3 7 3C9.2 3 11 4.2 12 6C13 4.2 14.8 3 17 3C19.6 3 22 5 22 8.2C22 12 19 15.5 12 21Z"/></svg>`;
 
@@ -518,24 +546,43 @@ const locked=d=>shards()>=10?ask(`${d.n}を迎えますか`,`竹簡を10枚使�
 const tap=(n,s)=>{const d=M.get(n);got(d)?show(d,s):locked(d)};
 
 const roll=min=>{const r=Math.random(),s=min?(r<.2?5:4):r<.08?5:r<.4?4:3,a=D.filter(d=>d.s==s);return a[Math.floor(Math.random()*a.length)]};
+// ★5の演出。list は [人物, 初めてか] の並び。終わるか飛ばすと done を一度だけ呼ぶ
+let hiQ=[],hiAt=0,hiT=0,hiDone=null;
+const hiShow=()=>{const[d,first]=hiQ[hiAt],n=hiQ.length;hiT=performance.now();
+$('hi').innerHTML=`<div><i class="ray"></i><i class="sun"></i>${fig(d).replace('xMidYMid slice','xMidYMax meet').replace(`--c:var(${CV[d.f]})`,'--c:#ffcf4a')}${Array.from({length:22},(_,i)=>{const a=i/22*6.283,q=34+i*7%5*7;return`<i class="spk" style="--x:${Math.round(Math.cos(a)*q)}vmax;--y:${Math.round(Math.sin(a)*q)}vmax;--d:${i%4*.06}s"></i>`}).join('')}<i class="bnd"></i>
+<div class="cap" role="status"><div class="ss" aria-label="★5">${[0,1,2,3,4].map(i=>`<i style="--i:${i}">★</i>`).join('')}</div><h2>${d.n}</h2><p>${d.y}。${first?'新しく収集しました':'重複のため竹簡5枚を獲得'}${n>1?`<br>★5 ${n}人のうち${hiAt+1}人目`:''}</p></div>
+<i class="dr a"></i><i class="dr b"></i><span class="big" aria-hidden="true">${F[d.f][0]}</span><button class="go1" aria-label="次へ進む"></button><button class="go2">飛ばす</button></div>`;
+if(!$('hi').open)$('hi').showModal();$('hi').querySelector('.go1').focus()};
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const hiPlay=(list,done)=>{if(!list.length)return done();hiQ=list;hiAt=0;hiDone=done;hiShow()};
+$('hi').onclick=e=>{if(e.target.closest('.go2'))return $('hi').close();
+// 途中で押したら完成形へ、完成後に押したら次へ
+if(!calm()&&performance.now()-hiT<2700){hiT=-1e9;$('hi').firstElementChild.classList.add('end');return}
+if(++hiAt<hiQ.length)hiShow();else $('hi').close()};
+$('hi').addEventListener('close',()=>{const f=hiDone;hiDone=null;$('hi').innerHTML='';f&&f()});
 let busy=false,last=1;
-const pull=k=>{if(busy)return;busy=true;last=k;$('p1').disabled=$('p10').disabled=true;$('hero').classList.add('go');
+const pull=k=>{if(busy)return;busy=true;sync();last=k;$('p1').disabled=$('p10').disabled=true;$('hero').classList.add('go');
 const R=[];for(let i=0;i<k;i++)R.push(roll(k==10&&i==9&&!R.some(d=>d.s>3)));
 let gain=0;const N=R.map(d=>{const first=!got(d);S.o[d.n]=got(d)+1;S.p++;if(!first){const g={3:1,4:2,5:5}[d.s];S.e+=g;gain+=g}return first});save();
-setTimeout(()=>{busy=false;$('p1').disabled=$('p10').disabled=false;$('hero').classList.remove('go');draw();
-const nw=N.filter(Boolean).length;seq=[...new Set(R)];
-$('dr').innerHTML=`<div class="rh"><h2>${nw?`新しい人物が${nw}人`:'すべて収集済みの札'}</h2><p>${gain?`重複ぶんの竹簡を${gain}枚獲得。`:''}札を押すと逸話を読めます。</p></div><div class="rg">${R.map((d,i)=>card(d,N[i]?'<span class="new">新</span>':'',i,'r'+d.s)).join('')}</div><div class="ft"><button data-a>もう${k==1?'1回':'10連'}</button><button class="m" data-x>図鑑へ戻る</button></div>`;open($('dr'));if(k==1&&N[0])show(R[0],seq)},matchMedia('(prefers-reduced-motion:reduce)').matches?50:850)};
+const H=R.map((d,i)=>[d,N[i]]).filter(x=>x[0].s==5);if(H.length)$('hero').classList.add('gold');
+setTimeout(()=>hiPlay(H,()=>{busy=false;$('p1').disabled=$('p10').disabled=false;$('hero').classList.remove('go','gold');draw();
+const nw=N.filter(Boolean).length;seq=drSeq=[...new Set(R)];
+$('dr').innerHTML=`<div class="rh"><h2>${nw?`新しい人物が${nw}人`:'すべて収集済みの札'}</h2><p>${gain?`重複ぶんの竹簡を${gain}枚獲得。`:''}札を押すと逸話を読めます。</p></div><div class="rg">${R.map((d,i)=>card(d,N[i]?'<span class="new">新</span>':'',i,'r'+d.s)).join('')}</div><div class="ft"><button data-a>もう${k==1?'1回':'10連'}</button><button class="m" data-x>図鑑へ戻る</button></div>`;open($('dr'));if(k==1&&N[0])show(R[0],seq)}),calm()?50:H.length?1700:850)};
 
 $('p1').onclick=$('ding').onclick=()=>pull(1);$('p10').onclick=()=>pull(10);
 $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;draw();$('tabs').querySelector(`[data-t="${tab}"]`).focus()}};
 $('fo').onclick=()=>{favOnly=!favOnly;draw()};$('fr').onclick=()=>{const L=list();if(L.length)show(L[0],L)};
 $('fq').oninput=$('fs').onchange=draw;
 $('grid').onclick=e=>{const b=e.target.closest('[data-n]');if(b)tap(b.dataset.n,list().filter(got))};
-$('dr').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('x'in b.dataset)$('dr').close();else if('a'in b.dataset){$('dr').close();$('hero').scrollIntoView();pull(last)}else show(M.get(b.dataset.n),seq.length?seq:[M.get(b.dataset.n)])};
+let drSeq=[];
+$('dr').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('x'in b.dataset)$('dr').close();else if('a'in b.dataset){$('dr').close();$('hero').scrollIntoView();pull(last)}else show(M.get(b.dataset.n),drSeq)};
 $('dc').onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target==$('dc'))$('dc').close();else hush();return}if('s'in b.dataset)return talk();const was=hush();if('t'in b.dataset)return was?0:talk();if('x'in b.dataset)$('dc').close();else if(b.dataset.f)mark(M.get(b.dataset.f));else if(b.dataset.go)show(seq[+b.dataset.go]);else if(b.dataset.r){const d=M.get(b.dataset.r);got(d)?show(d,D.filter(got)):locked(d)}};
 $('dc').onkeydown=e=>{const i=e.key=='ArrowLeft'?0:e.key=='ArrowRight'?1:-1,b=$('dc').querySelectorAll('[data-go]')[i];if(b)show(seq[+b.dataset.go])};
 $('dm').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f='y'in b.dataset?yes:null;$('dm').close();f&&f()};
 $('rs').onclick=()=>ask('収集をリセットしますか',`集めた${D.filter(got).length}人の札、竹簡${shards()}枚、お気に入り${favs().length}件がすべて消えます。元には戻せません。`,'リセットする',()=>{S={g:S.g+1,o:{},p:0,e:0,u:0,f:{}};favOnly=false;save();draw()});
+addEventListener('storage',e=>{if(e.key=='sangoku-itsuwa'){sync();if(!busy)draw()}});
+// 図鑑を描き直したあとも、閉じたら元の札に戻る
+$('dc').addEventListener('close',()=>{const n=$('dc').querySelector('.fv')?.dataset.f;const c=document.activeElement;if((!c||c==document.body||$('dc').contains(c))&&!$('dr').open&&n)$('grid').querySelector(`[data-n="${n}"]`)?.focus({preventScroll:true})});
 addEventListener('claude:export',e=>e.detail.setRows('#grid',D.map(d=>got(d)?{名前:d.n,生没年:d.l,没年齢:d.a,関連人物:d.r.join('、'),'逸話（史実）':d.h,'逸話（演義）':d.e,枚数:String(got(d)),お気に入り:fav(d)?'はい':''}:{名前:d.n,枚数:'未収集'})));
 draw();
 

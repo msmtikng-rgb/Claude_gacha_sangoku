@@ -88,7 +88,7 @@ footer{background:var(--ink);padding:26px max(5vw,16px) 36px;font-size:14px}foot
 <div class="grid" id="grid"></div><p id="none" hidden></p></main>
 <footer><div>
 <p>没年齢は数え年。「頃」「？」は推定、「とも」は別の説です。旧暦の年末の出来事は、西暦で翌年になる場合があります。史実欄は『三国志』『後漢書』『晋書』と裴松之の注などに基づき、注や逸話集だけに見える話は出典に書名を示しました。演義欄の回数は毛宗崗本によります。</p>
-<p>札の人物画を押すと出るふきだしの台詞は、人物像をもとにした創作です。史書や演義からの引用ではありません。</p>
+<p>引いたときの一言と、札の人物画を押すと出る台詞は、人物像をもとにした創作です。史書や演義からの引用ではありません。</p>
 <p>★5が出ると演出が入ります。画面を押すと先へ進み、「飛ばす」で結果に移ります。</p>
 <p>重複した札は竹簡に変わります。★3は1枚、★4は2枚、★5は5枚。</p>
 <p id="sv" role="status">収集状況はこの端末に保存されます。</p>
@@ -132,7 +132,9 @@ dialog[open]{animation:up .28s ease-out}@keyframes up{from{transform:translateY(
 .shi{background:#dcebe3}.eng{background:#ffd5c2}
 .ft{position:sticky;bottom:0;background:var(--ink);display:flex;gap:8px;padding:10px 14px}.ft button{flex:1;background:#4a302b;color:#fff;font-weight:700}.ft .m{background:var(--bone);color:var(--ink)}
 .rh{padding:16px 16px 8px}.rh h2{font-size:26px}.rh p{margin:4px 0 0}
-.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;padding:8px 14px 16px;background:var(--red)}.rg .cd{animation:in .35s backwards}@keyframes in{from{transform:translateY(-40px) rotate(-6deg);opacity:0}}
+.cd.rw{display:grid;grid-template-columns:62px minmax(0,1fr);gap:0 12px;align-items:center;text-align:left;padding:5px 10px 5px 5px}.rw .im{aspect-ratio:5/6}.rw .rt{display:block}.rw .nm{display:inline-block;margin:0 8px 0 0}.rw .nw{background:#ff5a36;font-weight:700;font-size:13px;padding:0 7px;margin-left:8px}
+.rw .wd{display:block;position:relative;margin-top:5px;background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:4px 10px;font-size:15px;line-height:1.45}.rw .wd::before{content:"";position:absolute;left:-7px;top:50%;width:10px;height:10px;margin-top:-6px;background:#fff;border:solid var(--ink);border-width:0 0 1.5px 1.5px;transform:rotate(45deg)}
+.rg{display:grid;gap:8px;padding:8px 14px 16px;background:var(--red)}.rg .cd{animation:in .35s backwards}@keyframes in{from{transform:translateY(-40px) rotate(-6deg);opacity:0}}
 .new{position:absolute;left:0;top:14px;background:#ff5a36;color:#1a0f0d;font-weight:700;font-size:13px;padding:0 8px;z-index:1}
 .cd.r5{background:#ffd76a}.cd.r4{background:#ffe9c9}
 </style>
@@ -143,12 +145,12 @@ dialog[open]{animation:up .28s ease-out}@keyframes up{from{transform:translateY(
 #hi>div{position:absolute;inset:0;overflow:hidden}
 .ray{position:absolute;left:50%;top:40%;width:230vmax;height:230vmax;margin:-115vmax;background:repeating-conic-gradient(#ffcf4a 0 7.5deg,#e8931f 7.5deg 15deg);border-radius:50%;animation:spin 60s linear infinite}
 .sun{position:absolute;left:50%;top:40%;width:92vmin;height:92vmin;margin:-46vmin;border-radius:50%;background:#fff3c4;animation:sun .7s 1s cubic-bezier(.2,1.5,.4,1) backwards}
-#hi .fig{position:absolute;left:50%;bottom:clamp(96px,21.5%,185px);width:min(112vw,78dvh);height:min(70dvh,130vw);transform:translateX(-50%);animation:rise .75s 1.05s cubic-bezier(.15,.8,.3,1) backwards}#hi .fig>circle{display:none}
-.bnd{position:absolute;left:0;right:0;bottom:0;height:clamp(150px,30%,250px);background:var(--ink);clip-path:polygon(0 22%,100% 0,100% 100%,0 100%);animation:bnd .4s 1.35s ease-out backwards}
+#hi .fig{position:absolute;left:50%;bottom:clamp(142px,25%,210px);width:min(112vw,78dvh);height:min(66dvh,126vw,100dvh - 160px);transform:translateX(-50%);animation:rise .75s 1.05s cubic-bezier(.15,.8,.3,1) backwards}#hi .fig>circle{display:none}
+.bnd{position:absolute;left:0;right:0;bottom:0;height:clamp(200px,34%,280px);background:var(--ink);clip-path:polygon(0 22%,100% 0,100% 100%,0 100%);animation:bnd .4s 1.35s ease-out backwards}
 .cap{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));text-align:center;line-height:1.2}
 .cap h2{font-size:clamp(46px,min(16vw,11dvh),92px);animation:slam .35s 1.55s cubic-bezier(.2,.9,.3,1.2) backwards}
 .cap .ss{color:#ffcf4a;font-size:clamp(24px,7vw,34px);letter-spacing:4px}.cap .ss i{display:inline-block;font-style:normal;animation:slam .25s calc(1.95s + var(--i)*.12s) backwards}
-.cap p{margin:4px 0 0;font-size:15px;animation:fade .4s 2.7s backwards}
+.cap .wd{font-size:clamp(16px,4.6vw,21px)!important;font-weight:700;color:#ffe9a6;padding:0 14px;text-wrap:balance;animation-delay:2.2s!important}#hi .end .wd{animation-delay:0s!important}.cap p{margin:4px 0 0;font-size:15px;animation:fade .4s 2.7s backwards}
 .big{position:absolute;inset:0;display:grid;place-items:center;font:800 62vmin/1 "Kaisei Tokumin","Hiragino Mincho ProN","Noto Serif JP",serif;color:#ffcf4a;opacity:0;animation:big 1s ease-out}
 .dr{position:absolute;top:0;bottom:0;width:51%;background:var(--ink)}.dr.a{left:0;transform:translateX(-101%);animation:da .45s .85s ease-in backwards}.dr.b{right:0;transform:translateX(101%);animation:db .45s .85s ease-in backwards}
 .spk{position:absolute;left:50%;top:40%;width:12px;height:12px;margin:-6px;background:#c8201a;transform:rotate(45deg);opacity:0;animation:spk 1.1s calc(1.15s + var(--d)) ease-out}
@@ -390,13 +392,14 @@ const card=(d,x='',i=0,cls='')=>{const n=got(d);return`<button class="cd ${n||cl
 // 異体字でも探せるようにする
 const ALT={鐘:'鍾',蒋:'蔣',繍:'繡',麋:'糜',晧:'皓',脩:'修',淩:'凌',滿:'満',嚴:'厳',關:'関'};
 const list=()=>{const q=[...$('fq').value.trim()].map(c=>ALT[c]||c).join(''),f=$('fs').value;return D.filter(d=>(!tab||d.f==tab)&&(!favOnly||fav(d))&&(!q||d.n.includes(q)||d.y.includes(q))&&(!f||(f=='y'?got(d):f=='n'?!got(d):d.s==f)))};
+const row=(d,isNew,i,t)=>`<button class="cd rw r${d.s}" data-n="${d.n}" style="animation-delay:${i*90}ms"><span class="im ${d.f}">${fig(d)}<span class="hv" ${fav(d)?'':'hidden'}>${HEART}</span></span><span class="rt"><span class="nm">${d.n}</span><span class="star">${'★'.repeat(d.s)}</span>${isNew?'<span class="nw">新</span>':''}<span class="wd">${t}</span></span></button>`;
 const draw=()=>{$('n').textContent=D.filter(got).length;$('sh1').textContent=shards();
 $('tabs').innerHTML=[['','全員'],...Object.entries(F)].map(([k,t])=>{const a=D.filter(d=>!k||d.f==k);return`<button data-t="${k}" aria-pressed="${tab==k}">${t}<small>${a.filter(got).length}/${a.length}</small></button>`}).join('');
 const L=list();$('grid').innerHTML=L.map(d=>card(d,got(d)>1?`<span class="ct">×${got(d)}</span>`:'')).join('');$('none').hidden=!!L.length;$('none').textContent=favOnly&&!favs().length?'お気に入りはまだありません。引いた札を開き、ハートのボタンを押すとここに並びます。':'条件に合う人物がいません。';
 $('fn').textContent=favs().length;$('fo').setAttribute('aria-pressed',favOnly);$('fr').hidden=!favOnly||!L.length};
 
 const open=x=>{if(!x.open)x.showModal();x.scrollTop=0};
-// 札の台詞（創作）。一人3種、出すたびに順に変わる
+// 札の台詞（創作）。一人3種と登場の台詞。出すたびに順に変わる
 const SAY=new Map(`曹操|よく来た。詩でも酒でもつきあうぞ。頭痛さえ出なければな。|劉備か。あやつと飯を食うと、必ず何か落とすのだ。|人材はいくらいてもよい。おぬし、何が得意だ。
 夏侯惇|鏡は置いてないだろうな。……ならいい、座れ。|孟徳の寝所に出入り自由なのは俺くらいだ。自慢だぞ。|目が一つでも、怠けている兵はよく見える。
 夏侯淵|遅い！ 俺なら今ごろ三つ先の城だ。|惇兄は俺に慎重になれと言う。馬に言ってくれ。|逆茂木の修理？ そのくらい俺が行ってくる。
@@ -525,8 +528,138 @@ const SAY=new Map(`曹操|よく来た。詩でも酒でもつきあうぞ。頭
 献帝|顔を上げよ。ここでは、朕も人目を気にせず話せる。|曹操は礼儀正しい。剣を提げたままな。|山陽の暮らしは静かだ。玉座より、椅子は低いほうが楽でな。
 祝融夫人|飛刀の稽古、見ていくかい。動かなきゃ当たらないよ。|うちの人は七回も捕まった。迎えに行く身にもなってほしいね。|男どもが負けて帰った？ 馬を出しな、私が行く。
 于吉|護符を一枚持っていきなさい。水に溶かして飲むだけです。|孫策殿の鏡に映る気はなかったのですが、つい。|雨は降らせました。約束の刻限にも間に合ったはずです。`.split('\n').map(r=>{const a=r.split('|');return[a[0],a.slice(1)]})),said={};
-const say=d=>{const L=SAY.get(d.n);said[d.n]=said[d.n]==null?Math.floor(Math.random()*L.length):(said[d.n]+1)%L.length;return L[said[d.n]]};
-const talk=()=>{const b=$('dc').querySelector('.bub');b.hidden=false;b.querySelector('b').textContent=say(M.get(b.dataset.s));b.style.animation='none';void b.offsetWidth;b.style.animation=''};
+const say=d=>{const L=[...SAY.get(d.n),INTRO.get(d.n)];said[d.n]=said[d.n]==null?Math.floor(Math.random()*L.length):(said[d.n]+1)%L.length;return L[said[d.n]]};
+// 登場の台詞（創作）。引いたときに言う。図鑑でも順番に出る
+const INTRO=new Map(`曹操|わしを引き当てたか。その運、買おう。
+夏侯惇|片目で足りる。お前の顔は覚えた。
+夏侯淵|呼ばれる前に着いていたぞ！
+曹仁|城でも人でも、預かった以上は守る。
+張遼|張文遠、ここに。泣く子はいないな。
+典韋|おう。どこの門に立てばいい。
+許褚|来たぞ。飯はどこだ。
+荀彧|お招きにあずかりました。まず状況を伺えますか。
+郭嘉|おや、当たりを引きましたね。酒はあります？
+賈詡|できれば、隅の席を頂きたい。
+曹丕|私が来た。拍手は後でまとめて受ける。
+曹植|門が閉まっていたので、開けさせました。
+張郃|遅参ではない。周りを見てから来たのだ。
+鄧艾|や、や、山を越えて参った。
+鍾会|私を呼ぶとは、見る目があるね。
+甄氏|扉を開けるなら、剣はしまってからになさいませ。
+徐晃|徐公明、着陣した。隊列に乱れなし。
+楊修|出番ですね。言われる前に支度しておきました。
+龐徳|棺ごと運んできた。置き場所を借りる。
+于禁|到着。まず陣地の図面を見せてくれ。
+程昱|なんじゃ、わしでは不服か。
+曹洪|来てやったぞ。旅費は出るんだろうな？
+曹叡|朕の席は、もう少し高く造らせよう。
+王朗|待て、口上が済んでおらん。まだ半分じゃ。
+游楚|諾！ 今日も声は出ております！
+鍾繇|札の字が良いな。誰が書いた。
+田豫|北から馬で来た。湯を一杯もらえるか。
+満寵|身元の確認は済ませてある。君のほうのな。
+劉備|備と申します。軒先をお借りしても？
+関羽|関雲長、参った。
+張飛|燕人張飛、ここにあり！ 声、でかかったか？
+諸葛亮|一度で会えるとは、運の良い方だ。
+趙雲|常山の趙子龍です。遅れはありませんか。
+馬超|西涼の馬超だ。馬も一緒で頼む。
+黄忠|老兵で悪かったな。的はどこじゃ。
+龐統|顔を見て、札を戻そうとしませんでした？
+法正|この縁、貸し借りで言えば貸しだな。
+魏延|待たせたな。先鋒は俺でいいんだろう？
+姜維|姜伯約、志を継ぐ者として参りました。
+馬謖|お目が高い。では、策の説明から。
+劉禅|ここも、なかなか楽しそうであるな。
+費禕|ちょうど三つ目の用事が片づいたところです。
+黄夫人|扉の蝶番、油を差しておきましたよ。
+周倉|走ってきた！ 馬の後ろをずっとな！
+関平|父の供で参りました。先に私が失礼します。
+馬岱|ここにいるぞ。……いや、普通に入っただけだ。
+蔣琬|呼ばれたので来ました。慌てず参りましょう。
+廖化|廖化か、と思ったろう。顔に出とるぞ。
+糜竺|手土産は表に。荷車で二十台ほど。
+簡雍|どっこいしょ。ああ、続けて続けて。
+厳顔|引かれはしたが、降ったわけではないぞ。
+鄧芝|使者として参った。煮え油の用意は無いようだな。
+王平|王平だ。名乗りは書けんから、口で言う。
+孫堅|江東の虎だ。戸は開けておけ、すぐ出る。
+孫策|よっ。楽しそうだから混ぜてくれ。
+孫権|余の杯を持て。まずは顔合わせの一献だ。
+周瑜|琴の音に誘われて来た。弾いていたのは君か。
+魯粛|やあ、いい蔵だね。いくつお持ちで？
+呂蒙|本を読んでたら呼ばれた。いいところだったのに。
+陸遜|若輩者ですが、火の始末は得意です。
+太史慈|囲みを抜けてきた。用件を聞こう。
+黄蓋|降参しに来た。……と言えば通してくれるか？
+甘寧|ちりん。ほら、音で分かったろ。
+孫夫人|薙刀の置き場はどちら？ 百本ありますの。
+張昭|呼ぶなら門の土をどけてからにせい。
+周泰|……来た。
+諸葛瑾|おや、弟と間違えて引かれましたかな。
+小喬|姉さまも一緒かと思いました？ 私だけです。
+凌統|呼んだか。甘寧と同じ組なら、離して座らせてくれ。
+諸葛恪|最年少でも、一番よく喋りますよ。
+程普|程公と呼べ。皆そう呼んでおる。
+丁奉|裸足で来た。そのほうが速い。
+徐盛|城壁なら一晩で用意する。夜だけ待て。
+闞沢|手紙をお届けに。中身は、本物ですよ。
+陸抗|国境から参りました。長居はできません。
+孫皓|よくも朕を札にしたな。……まあ許す。
+虞翻|先に言っておく。私は口が悪い。
+呉国太|どれ、顔をお見せ。ちゃんと食べているのかい。
+司馬懿|げほっ……誰か、粥を……。ふむ、信じたか。
+司馬師|静かに引けたな。悪くない。
+司馬昭|来ると思っていただろう。皆そう言う。
+司馬炎|羊がここで止まった。だから来た。
+司馬孚|年寄りの足でな。着くまでに三代かかったわ。
+司馬朗|弟を起こしてきたのだが、来たのは私だけだ。
+司馬攸|兄の代理ではありません。私が参りました。
+張春華|お邪魔いたします。見たことは、内密に。
+王元姫|参りました。長居の必要があるかは、見て決めます。
+司馬衷|ここはどこ？ おもしろい所？
+羊祜|手ぶらでは何ですので、川魚を少々。
+陳寿|引かれた日付を記しておこう。何年何月だ。
+杜預|碑を二つ持ってきた。一つは床下に埋めてくれ。
+王濬|船が大きすぎてな、門の外に停めてある。
+賈充|書類は整っている。印をここに。
+衛瓘|おや、少々酔って部屋を間違えたようです。
+張華|珍しい札だね。紙の産地まで当ててみせよう。
+文鴦|一騎で来た。帰りも一騎でいい。
+賈南風|私を引いたの？ 度胸はあるのね。
+羊徽瑜|静かな部屋をひとつ、お借りします。
+王祥|氷を割ったら、わしが出てきたじゃろう。
+石苞|鉄はいらんか。……すまん、昔の癖だ。
+陳騫|来たよ。席は端でいい。端がいい。
+裴秀|北はどちらかな。まず、そこから決めよう。
+陸機|到着を詩にしていたら、少し遅れた。
+董卓|がはは！ 酒池の支度はできておろうな！
+呂布|俺より強いのが出ると思ったか？ いない。
+貂蝉|今宵の月と私、先に出たのはどちらかしら。
+袁紹|名門袁家の当主である。もっと驚いてよい。
+徐庶|呼ばれたのは本物の手紙で、ですね？ よかった。
+華雄|酒は燗をつけて待っていろ。今度は俺が戻る。
+華佗|次の方。……おや、患者はあなたですか。
+張角|黄天の下、新しい信者が一人。君だよ。
+蔡琰|札をめくる音が、弦の音に似ておりました。
+陳宮|今度の主君は、話を聞いてくださる方ですか。
+袁術|朕である。玉璽も見るか？ 見るだけだぞ。
+孟獲|また捕まったのか、俺は！
+左慈|札は一枚しか引いとらんのに、わしは三人おるぞ。
+公孫瓚|白馬の蹄の音は聞こえたか。もう遅い。
+王允|ご足労いただき……いや、来たのは私か。涙が。
+禰衡|脱いだままで失礼。用があるのはそっちだろう。
+孔融|客は多いほど良い。私が客でも同じことだ。
+顔良|河北の顔良だ。最後まで名乗れたのは初めてだ。
+高順|高順。七百人、外に待たせています。
+張繡|賈詡に行けと言われたので来た。
+劉表|単騎で参った。若い頃を思い出すな。
+陶謙|印を持ってきた。受け取るだけでいいから。
+献帝|朕を呼ぶ者が、まだいたのか。
+祝融夫人|景気づけに一本投げるよ。そこ、頭を下げな！
+于吉|鏡の中ばかり見ていないで、後ろですよ。`.split('\n').map(r=>r.split('|')));
+const greet=d=>{said[d.n]=3;return INTRO.get(d.n)};
+const talk=t=>{const b=$('dc').querySelector('.bub');b.hidden=false;b.querySelector('b').textContent=t||say(M.get(b.dataset.s));b.style.animation='none';void b.offsetWidth;b.style.animation=''};
 // ふきだしを消す。出ていたら true
 const hush=()=>{const b=$('dc').querySelector('.bub'),on=b&&!b.hidden;if(on)b.hidden=true;return on};
 let seq=[];
@@ -548,9 +681,9 @@ const tap=(n,s)=>{const d=M.get(n);got(d)?show(d,s):locked(d)};
 const roll=min=>{const r=Math.random(),s=min?(r<.2?5:4):r<.08?5:r<.4?4:3,a=D.filter(d=>d.s==s);return a[Math.floor(Math.random()*a.length)]};
 // ★5の演出。list は [人物, 初めてか] の並び。終わるか飛ばすと done を一度だけ呼ぶ
 let hiQ=[],hiAt=0,hiT=0,hiDone=null;
-const hiShow=()=>{const[d,first]=hiQ[hiAt],n=hiQ.length;hiT=performance.now();
+const hiShow=()=>{const[d,first,w]=hiQ[hiAt],n=hiQ.length;hiT=performance.now();
 $('hi').innerHTML=`<div><i class="ray"></i><i class="sun"></i>${fig(d).replace('xMidYMid slice','xMidYMax meet').replace(`--c:var(${CV[d.f]})`,'--c:#ffcf4a')}${Array.from({length:22},(_,i)=>{const a=i/22*6.283,q=34+i*7%5*7;return`<i class="spk" style="--x:${Math.round(Math.cos(a)*q)}vmax;--y:${Math.round(Math.sin(a)*q)}vmax;--d:${i%4*.06}s"></i>`}).join('')}<i class="bnd"></i>
-<div class="cap" role="status"><div class="ss" aria-label="★5">${[0,1,2,3,4].map(i=>`<i style="--i:${i}">★</i>`).join('')}</div><h2>${d.n}</h2><p>${d.y}。${first?'新しく収集しました':'重複のため竹簡5枚を獲得'}${n>1?`<br>★5 ${n}人のうち${hiAt+1}人目`:''}</p></div>
+<div class="cap" role="status"><div class="ss" aria-label="★5">${[0,1,2,3,4].map(i=>`<i style="--i:${i}">★</i>`).join('')}</div><h2>${d.n}</h2><p class="wd">「${w}」</p><p>${d.y}。${first?'新しく収集しました':'重複のため竹簡5枚を獲得'}${n>1?`<br>★5 ${n}人のうち${hiAt+1}人目`:''}</p></div>
 <i class="dr a"></i><i class="dr b"></i><span class="big" aria-hidden="true">${F[d.f][0]}</span><button class="go1" aria-label="次へ進む"></button><button class="go2">飛ばす</button></div>`;
 if(!$('hi').open)$('hi').showModal();$('hi').querySelector('.go1').focus()};
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -564,10 +697,10 @@ let busy=false,last=1;
 const pull=k=>{if(busy)return;busy=true;sync();last=k;$('p1').disabled=$('p10').disabled=true;$('hero').classList.add('go');
 const R=[];for(let i=0;i<k;i++)R.push(roll(k==10&&i==9&&!R.some(d=>d.s>3)));
 let gain=0;const N=R.map(d=>{const first=!got(d);S.o[d.n]=got(d)+1;S.p++;if(!first){const g={3:1,4:2,5:5}[d.s];S.e+=g;gain+=g}return first});save();
-const H=R.map((d,i)=>[d,N[i]]).filter(x=>x[0].s==5);if(H.length)$('hero').classList.add('gold');
+const W=R.map((d,i)=>greet(d)),H=R.map((d,i)=>[d,N[i],W[i]]).filter(x=>x[0].s==5);if(H.length)$('hero').classList.add('gold');
 setTimeout(()=>hiPlay(H,()=>{busy=false;$('p1').disabled=$('p10').disabled=false;$('hero').classList.remove('go','gold');draw();
 const nw=N.filter(Boolean).length;seq=drSeq=[...new Set(R)];
-$('dr').innerHTML=`<div class="rh"><h2>${nw?`新しい人物が${nw}人`:'すべて収集済みの札'}</h2><p>${gain?`重複ぶんの竹簡を${gain}枚獲得。`:''}札を押すと逸話を読めます。</p></div><div class="rg">${R.map((d,i)=>card(d,N[i]?'<span class="new">新</span>':'',i,'r'+d.s)).join('')}</div><div class="ft"><button data-a>もう${k==1?'1回':'10連'}</button><button class="m" data-x>図鑑へ戻る</button></div>`;open($('dr'));if(k==1&&N[0])show(R[0],seq)}),calm()?50:H.length?1700:850)};
+$('dr').innerHTML=`<div class="rh"><h2>${nw?`新しい人物が${nw}人`:'すべて収集済みの札'}</h2><p>${gain?`重複ぶんの竹簡を${gain}枚獲得。`:''}札を押すと逸話を読めます。</p></div><div class="rg">${R.map((d,i)=>row(d,N[i],i,W[i])).join('')}</div><div class="ft"><button data-a>もう${k==1?'1回':'10連'}</button><button class="m" data-x>図鑑へ戻る</button></div>`;open($('dr'));if(k==1&&N[0]){show(R[0],seq);talk(W[0])}}),calm()?50:H.length?1700:850)};
 
 $('p1').onclick=$('ding').onclick=()=>pull(1);$('p10').onclick=()=>pull(10);
 $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;draw();$('tabs').querySelector(`[data-t="${tab}"]`).focus()}};

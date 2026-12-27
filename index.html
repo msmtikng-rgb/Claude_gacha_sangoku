@@ -84,7 +84,7 @@ footer{background:var(--ink);padding:26px max(5vw,16px) 36px;font-size:14px}foot
 <main class="zu" id="zu"><div class="hd"><div class="ti"><h2>人物図鑑</h2><svg id="han" hidden viewBox="0 0 100 100" role="img" aria-label="コンプリート。全員収集"><path fill="#fff7ea" d="M7 3C30 5 62 1 94 4C98 30 95 66 97 95C70 98 34 95 5 97C2 68 6 32 3 7z"/><path fill="none" stroke="#c4221a" stroke-width="4.5" stroke-linejoin="round" d="M11 11C36 9 64 12 89 10C91 36 88 64 90 89C62 91 38 88 11 90C9 62 12 38 11 11z"/><g fill="#c4221a" font-family="'Kaisei Tokumin','Hiragino Mincho ProN','Noto Serif JP',serif" font-weight="800" font-size="35" text-anchor="middle"><text x="68" y="47">全</text><text x="68" y="82">員</text><text x="32" y="47">収</text><text x="32" y="82">集</text></g><path fill="#fff7ea" d="M20 9l5 3-4 2zM88 60l4 5-5 1zM44 87l6 1-3 4zM50 30l2 1-1 2zM76 54l3 1-2 2zM25 60l2 2-3 1zM60 73l2-1 1 2z"/></svg></div><p id="dn" hidden>コンプリート！ 128人全員がそろいました。竹簡は<b id="sh2">0</b>枚です。</p><p id="nd">竹簡 <b id="sh1">0</b>枚。10枚で、未収集の札を選んで迎えられます。</p><button id="rs">収集をリセット</button></div>
 <div class="tabs" id="tabs"></div>
 <div class="fb"><button id="fo" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.2C2 5 4.4 3 7 3C9.2 3 11 4.2 12 6C13 4.2 14.8 3 17 3C19.6 3 22 5 22 8.2C22 12 19 15.5 12 21Z"/></svg><span>お気に入り <b id="fn">0</b></span></button><button id="fr" hidden>順に読む</button></div>
-<div class="flt"><input id="fq" type="search" placeholder="名前・よみで探す" aria-label="名前・よみで探す"><select id="fs" aria-label="表示する札"><option value="">すべて</option><option value="y">収集済み</option><option value="n">未収集</option><option value="5">★5</option><option value="4">★4</option><option value="3">★3</option></select></div>
+<div class="flt"><input id="fq" type="search" placeholder="名前・よみ・字で探す" aria-label="名前、よみ、字（あざな）で探す"><select id="fs" aria-label="表示する札"><option value="">すべて</option><option value="y">収集済み</option><option value="n">未収集</option><option value="5">★5</option><option value="4">★4</option><option value="3">★3</option></select></div>
 <div class="grid" id="grid"></div><p id="none" hidden></p></main>
 <footer><div>
 <p>没年齢は数え年。「頃」「？」は推定、「とも」は別の説です。旧暦の年末の出来事は、西暦で翌年になる場合があります。史実欄は『三国志』『後漢書』『晋書』と裴松之の注などに基づき、注や逸話集だけに見える話は出典に書名を示しました。演義欄の回数は毛宗崗本によります。</p>
@@ -393,7 +393,11 @@ const HEART=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 
 const card=(d,x='',i=0,cls='')=>{const n=got(d);return`<button class="cd ${n||cls?'':'no'} ${cls}" data-n="${d.n}" style="animation-delay:${i*70}ms" aria-label="${d.n} ★${d.s}${n?'':' 未収集'}${n&&S.n.includes(d.n)?' 新':''}${fav(d)?' お気に入り':''}">${x}<span class="im ${n?d.f:''}">${fig(d)}<span class="hv" ${fav(d)?'':'hidden'}>${HEART}</span></span><span class="nm">${d.n}</span><span class="star">${'★'.repeat(d.s)}</span></button>`};
 // 異体字でも探せるようにする
 const ALT={鐘:'鍾',蒋:'蔣',繍:'繡',麋:'糜',晧:'皓',脩:'修',淩:'凌',滿:'満',嚴:'厳',關:'関'};
-const list=()=>{const q=[...$('fq').value.trim()].map(c=>ALT[c]||c).join(''),f=$('fs').value;return D.filter(d=>(!tab||d.f==tab)&&(!favOnly||fav(d))&&(!q||d.n.includes(q)||d.y.includes(q))&&(!f||(f=='y'?got(d):f=='n'?!got(d):d.s==f)))};
+// 字（あざな）や通称でも探せるようにする
+const ALIAS={黄夫人:'黄月英 こうげつえい',孫夫人:'孫尚香 そんしょうこう',蔡琰:'蔡文姫 さいぶんき',献帝:'劉協 りゅうきょう',甄氏:'甄姫 しんき 甄宓 しんふつ',龐徳:'龐悳',諸葛亮:'孔明 こうめい',司馬懿:'仲達 ちゅうたつ',曹操:'孟徳 もうとく',劉備:'玄徳 げんとく',関羽:'雲長 うんちょう',張飛:'翼徳 よくとく 益徳 えきとく',趙雲:'子龍 しりゅう',馬超:'孟起 もうき',黄忠:'漢升 かんしょう',龐統:'鳳雛 ほうすう 士元 しげん',姜維:'伯約 はくやく',孫策:'伯符 はくふ',孫権:'仲謀 ちゅうぼう',周瑜:'公瑾 こうきん',魯粛:'子敬 しけい',呂蒙:'子明 しめい',陸遜:'伯言 はくげん',甘寧:'興覇 こうは',夏侯惇:'元譲 げんじょう',夏侯淵:'妙才 みょうさい',張遼:'文遠 ぶんえん',荀彧:'文若 ぶんじゃく',郭嘉:'奉孝 ほうこう',呂布:'奉先 ほうせん',袁紹:'本初 ほんしょ',袁術:'公路 こうろ'};
+const norm=t=>[...t].map(c=>c>='ァ'&&c<='ヶ'?String.fromCharCode(c.charCodeAt(0)-96):ALT[c]||c).join('');
+const KEY=new Map(D.map(d=>[d.n,norm(d.n+' '+d.y+' '+(ALIAS[d.n]||''))]));
+const list=()=>{const q=norm($('fq').value.replace(/\s/g,'')),f=$('fs').value;return D.filter(d=>(!tab||d.f==tab)&&(!favOnly||fav(d))&&(!q||KEY.get(d.n).includes(q))&&(!f||(f=='y'?got(d):f=='n'?!got(d):d.s==f)))};
 const row=(d,isNew,i,t)=>`<button class="cd rw r${d.s}" data-n="${d.n}" style="animation-delay:${i*90}ms"><span class="im ${d.f}">${fig(d)}<span class="hv" ${fav(d)?'':'hidden'}>${HEART}</span></span><span class="rt"><span class="nm">${d.n}</span><span class="star">${'★'.repeat(d.s)}</span>${isNew?'<span class="nw">新</span>':''}<span class="wd">${t}</span></span></button>`;
 const draw=()=>{$('n').textContent=D.filter(got).length;$('sh1').textContent=$('sh2').textContent=shards();
 const all=D.every(got);$('han').toggleAttribute('hidden',!all);$('dn').hidden=!all;$('nd').hidden=all;
@@ -719,6 +723,7 @@ $('rs').onclick=()=>ask('収集をリセットしますか',`集めた${D.filter
 const hanIO=new IntersectionObserver(([e])=>{if(e.isIntersecting){$('han').classList.add('in');hanIO.disconnect()}},{threshold:.9});hanIO.observe($('han'));
 addEventListener('storage',e=>{if(e.key=='sangoku-itsuwa'){sync();if(!busy)draw()}});
 // 図鑑を描き直したあとも、閉じたら元の札に戻る
+$('dr').addEventListener('close',()=>setTimeout(()=>{const c=document.activeElement;if((!c||c==document.body||$('dr').contains(c))&&!busy&&!document.querySelector('dialog[open]')&&!$('vg').hidden)$(last==1?'p1':'p10').focus({preventScroll:true})},0));
 $('dc').addEventListener('close',()=>{const n=$('dc').querySelector('.fv')?.dataset.f;const c=document.activeElement;if((!c||c==document.body||$('dc').contains(c))&&!$('dr').open&&n)$('grid').querySelector(`[data-n="${n}"]`)?.focus({preventScroll:true})});
 addEventListener('claude:export',e=>e.detail.setRows('#grid',D.map(d=>got(d)?{名前:d.n,生没年:d.l,没年齢:d.a,関連人物:d.r.join('、'),'逸話（史実）':d.h,'逸話（演義）':d.e,枚数:String(got(d)),お気に入り:fav(d)?'はい':''}:{名前:d.n,枚数:'未収集'})));
 draw();
